@@ -182,13 +182,13 @@ mark{background:light-dark(#f6e3b0,#6b5216);color:inherit;border-radius:3px}
 <main id="v-set" class="view hide"><div class="wrap">
  <h2>Sozlamalar</h2>
  <div class="set card">
-  <div class="r"><span>Yozuv</span><div class="seg"><button data-k="script" data-v="cyr">Кирилл</button><button data-k="script" data-v="lat">Lotin</button></div></div>
+  <div class="r"><span>Yozuv</span><div class="seg"><button data-k="script" data-v="cyr">Кирилл</button><button data-k="script" data-v="lat" class="noT">Lotin</button></div></div>
   <div class="r"><span>Arabcha matn</span><div class="seg"><button data-k="ar" data-v="1">Koʻrsatish</button><button data-k="ar" data-v="0">Yashirish</button></div></div>
   <div class="r"><span>Izohlar</span><div class="seg"><button data-k="cm" data-v="1">Ochiq</button><button data-k="cm" data-v="0">Yopiq</button></div></div>
   <div class="r"><span>Mavzu</span><div class="seg"><button data-k="theme" data-v="auto">Avto</button><button data-k="theme" data-v="light">Yorugʻ</button><button data-k="theme" data-v="dark">Tungi</button></div></div>
-  <div class="r"><span>Shrift oʻlchami</span><div class="seg"><button id="fsMinus" aria-label="Kichraytirish">A−</button><button id="fsVal" disabled></button><button id="fsPlus" aria-label="Kattalashtirish">A+</button></div></div>
+  <div class="r"><span>Shrift oʻlchami</span><div class="seg"><button id="fsMinus" aria-label="Kichraytirish">A−</button><button id="fsVal" class="noT" disabled></button><button id="fsPlus" aria-label="Kattalashtirish">A+</button></div></div>
  </div>
- <div class="prev card"><div class="va" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><p class="vx" id="prevTxt"></p></div>
+ <div class="prev card"><div class="va" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><p class="vx noT" id="prevTxt"></p></div>
  <p class="note">Ilova avtomatik yangilanadi. <span id="ver2"></span></p>
 </div></main>
 
@@ -246,6 +246,29 @@ const nm=n=>T(esc(SUR[n-1].name));
 const ref=(s,v)=>nm(s)+' '+s+':'+v;
 const arNum=n=>n.toLocaleString('ar-EG');
 const place=p=>p==='Макка'?(st.script==='lat'?'Makkiy':'Маккий'):(st.script==='lat'?'Madaniy':'Маданий');
+
+// lotin -> kirill (interfeys matnlari uchun)
+const LC={a:'а',b:'б',d:'д',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'ц',w:'в'};
+const DG={sh:'ш',ch:'ч',yo:'ё',yu:'ю',ya:'я',ye:'е'};
+function cyr(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],l=c.toLowerCase(),up=c!==l,n=s[i+1]||'',nl=n.toLowerCase();let r=null,k=1;
+ if((l==='o'||l==='g')&&/[ʻ'‘`]/.test(n)){r=l==='o'?'ў':'ғ';k=2}
+ else if(DG[l+nl]){r=DG[l+nl];k=2}
+ else if(l==='e'){const p=s[i-1]||' ';r=/[A-Za-zʻ'А-Яа-яЁёЎўҚқҒғҲҳ]/.test(p)?'е':'э'}
+ else if(c==='ʼ'){r='ъ'}
+ else if(LC[l])r=LC[l];
+ if(r===null){o+=c;continue}
+ if(up)r=(k===2&&n!==nl)?r.toUpperCase():r.toUpperCase();
+ o+=r;i+=k-1}return o}
+const U=t=>st.script==='cyr'?cyr(t):t;
+const ORIG=new WeakMap(),AORIG=new WeakMap();
+function localize(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.noT,script,style,[lang=ar],#htitleSkip')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){if(!/[A-Za-z]/.test(n.nodeValue)&&!ORIG.has(n))continue;
+  let m=ORIG.get(n);if(!m||n.nodeValue!==m.out)m={src:n.nodeValue};m.out=U(m.src);ORIG.set(n,m);if(n.nodeValue!==m.out)n.nodeValue=m.out}
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{let m=AORIG.get(e);if(!m)AORIG.set(e,m={p:e.getAttribute('placeholder'),a:e.getAttribute('aria-label')});
+  if(m.p!==null)e.setAttribute('placeholder',U(m.p));if(m.a!==null)e.setAttribute('aria-label',U(m.a))})}
+let lt;new MutationObserver(()=>{clearTimeout(lt);lt=setTimeout(()=>localize(document.body),0)}).observe(document.body,{childList:true,subtree:true});
+
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2500)}
 
 function applySet(){const r=document.documentElement;r.style.setProperty('--fs',st.fs+'px');
@@ -254,7 +277,7 @@ function applySet(){const r=document.documentElement;r.style.setProperty('--fs',
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
  $('prevTxt').innerHTML=T('<b>Ҳамд</b> (мақтов ва мадҳнинг барча тури) <b>оламларнинг</b> (ягона) <b>Рабби бўлган Аллоҳ учундир.</b>');
- $('prevTxt').closest('.prev').querySelector('.va').classList.toggle('hide',st.ar!=='1')}
+ $('prevTxt').closest('.prev').querySelector('.va').classList.toggle('hide',st.ar!=='1');localize(document.body)}
 
 async function load(n){if(cache[n])return cache[n];const r=await fetch('data/'+n+'.json');return cache[n]=await r.json()}
 
@@ -288,19 +311,19 @@ async function renderSura(n,vgo){
   const d=await load(n);curS=n;
   const vs=d.verses.map(v=>{const num=v.to?v.n+'–'+v.to:v.n,k=n+':'+v.n,isB=(st.bm||[]).some(b=>b[0]==n&&b[1]==v.n),note=(st.notes||{})[k];
    const ar=st.ar==='1'?`<div class="va" lang="ar">${v.a.map((a,i)=>esc(a)+'<i>﴿'+arNum(v.n+i)+'﴾</i>').join(' ')}</div>`:'';
-   const cm=v.c?`<details class="cm" ${st.cm==='1'?'open':''}><summary>Izoh</summary>${v.c.map(p=>'<p>'+T(p)+'</p>').join('')}</details>`:'';
-   return `<article class="v card" id="v${v.n}" data-n="${v.n}"><div class="vt"><span class="num">${n}:${num}</span><button data-bm="${v.n}" aria-pressed="${isB}" aria-label="Xatchoʻp">${isB?'★':'☆'}</button><button data-note="${v.n}" aria-label="Izoh yozish">✎</button><button data-cp="${v.n}" aria-label="Nusxalash">⧉</button>${navigator.share?`<button data-sh="${v.n}" aria-label="Ulashish">⤴</button>`:''}</div>${ar}<p class="vx">${T(v.t)}</p>${cm}<div class="mynote ${note?'':'hide'}" id="mn${v.n}"><b>Mening izohim</b><span>${esc(note||'')}</span></div></article>`}).join('');
-  $('rd').innerHTML=`<div class="sh"><div class="shar">${esc(SUR[n-1].ar)}</div><h2>${nm(n)}</h2><small>${n}-sura · ${place(SUR[n-1].place)} · ${SUR[n-1].count} oyat</small></div>${n!==1&&n!==9?'<div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':''}<div class="intro card">${d.intro.map(p=>'<p>'+T(p)+'</p>').join('')}</div>${vs}<div class="nav">${n>1?`<button data-go="${n-1}">← ${nm(n-1)}</button>`:'<span></span>'}${n<114?`<button data-go="${n+1}">${nm(n+1)} →</button>`:''}</div>`}
+   const cm=v.c?`<details class="cm" ${st.cm==='1'?'open':''}><summary>Izoh</summary><div class="noT">${v.c.map(p=>'<p>'+T(p)+'</p>').join('')}</div></details>`:'';
+   return `<article class="v card" id="v${v.n}" data-n="${v.n}"><div class="vt"><span class="num">${n}:${num}</span><button data-bm="${v.n}" aria-pressed="${isB}" aria-label="Xatchoʻp">${isB?'★':'☆'}</button><button data-note="${v.n}" aria-label="Izoh yozish">✎</button><button data-cp="${v.n}" aria-label="Nusxalash">⧉</button>${navigator.share?`<button data-sh="${v.n}" aria-label="Ulashish">⤴</button>`:''}</div>${ar}<p class="vx noT">${T(v.t)}</p>${cm}<div class="mynote ${note?'':'hide'}" id="mn${v.n}"><b>Mening izohim</b><span class="noT">${esc(note||'')}</span></div></article>`}).join('');
+  $('rd').innerHTML=`<div class="sh"><div class="shar">${esc(SUR[n-1].ar)}</div><h2>${nm(n)}</h2><small>${n}-sura · ${place(SUR[n-1].place)} · ${SUR[n-1].count} oyat</small></div>${n!==1&&n!==9?'<div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':''}<div class="intro card noT">${d.intro.map(p=>'<p>'+T(p)+'</p>').join('')}</div>${vs}<div class="nav">${n>1?`<button data-go="${n-1}">← ${nm(n-1)}</button>`:'<span></span>'}${n<114?`<button data-go="${n+1}">${nm(n+1)} →</button>`:''}</div>`}
  const el=vgo&&$('v'+vgo);if(el){el.scrollIntoView();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(!vgo)scrollTo(0,0);
  st.last=[n,vgo||1];save()}
 
 function renderNotes(){const ks=Object.keys(st.notes||{}).filter(k=>st.notes[k]).sort((a,b)=>{const[x,y]=a.split(':').map(Number),[p,q]=b.split(':').map(Number);return x-p||y-q});
- $('notesBox').innerHTML=ks.length?ks.map(k=>{const[s,v]=k.split(':');return `<a class="item" href="#s${s}-v${v}"><small>${ref(+s,v)}</small><p>${esc(st.notes[k])}</p></a>`}).join(''):'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Hali izoh yoʻq. Oyat yonidagi ✎ tugmasi bilan oʻz izohingizni yozing.</div>';
+ $('notesBox').innerHTML=ks.length?ks.map(k=>{const[s,v]=k.split(':');return `<a class="item" href="#s${s}-v${v}"><small>${ref(+s,v)}</small><p class="noT">${esc(st.notes[k])}</p></a>`}).join(''):'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Hali izoh yoʻq. Oyat yonidagi ✎ tugmasi bilan oʻz izohingizni yozing.</div>';
  show('notes','Izohlarim',false)}
 async function renderBm(){const bm=st.bm||[];
  $('bmBox').innerHTML=bm.length?'':'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>Hali xatchoʻp yoʻq. Oyat yonidagi ☆ tugmasini bosing.</div>';
  show('bm','Xatchoʻplar',false);
- if(bm.length){const items=await Promise.all(bm.map(async([s,v])=>{const d=await load(s),x=d.verses.find(y=>y.n==v);return `<a class="item" href="#s${s}-v${v}"><small>${ref(s,v)}</small><p>${x?esc(strip(T(x.t))):''}</p></a>`}));$('bmBox').innerHTML=items.join('')}}
+ if(bm.length){const items=await Promise.all(bm.map(async([s,v])=>{const d=await load(s),x=d.verses.find(y=>y.n==v);return `<a class="item" href="#s${s}-v${v}"><small>${ref(s,v)}</small><p class="noT">${x?esc(strip(T(x.t))):''}</p></a>`}));$('bmBox').innerHTML=items.join('')}}
 
 function route(){
  const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^s(\d+)(?:-v(\d+))?$/);
@@ -375,14 +398,14 @@ async function doSearch(){
  rt.classList.remove('hide');rt.textContent='Natijalar: '+(out.length>=200?'200+':out.length);
  $('rlist').innerHTML=sn.map(s=>`<a class="res" href="#s${s.n}"><small>Sura</small><span>${s.n}. ${nm(s.n)}</span></a>`).join('')+
   out.map(([s,v,t,i])=>{const a=Math.max(0,i-70),s2=t.slice(a,i+ql.length+110),j=i-a;
-   return `<a class="res" href="#s${s}-v${v}"><small>${ref(s,v)}</small><span>${a?'…':''}${D(s2.slice(0,j))}<mark>${D(s2.slice(j,j+ql.length))}</mark>${D(s2.slice(j+ql.length))}…</span></a>`}).join('')||(sn.length?'':'<div class="empty">Hech narsa topilmadi.</div>');
+   return `<a class="res" href="#s${s}-v${v}"><small>${ref(s,v)}</small><span class="noT">${a?'…':''}${D(s2.slice(0,j))}<mark>${D(s2.slice(j,j+ql.length))}</mark>${D(s2.slice(j+ql.length))}…</span></a>`}).join('')||(sn.length?'':'<div class="empty">Hech narsa topilmadi.</div>');
 }
 $('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(doSearch,350)});
 
 // o'rnatish yo'riqnomasi
 {const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
  if(!sa){const i=$('inst');i.classList.remove('hide');
-  i.innerHTML=ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b>Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> Chrome menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.'}}
+  i.innerHTML=ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b class="noT">Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> <span class="noT">Chrome</span> menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.'}}
 
 // avtomatik yangilanish
 if('serviceWorker' in navigator){
