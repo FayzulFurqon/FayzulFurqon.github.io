@@ -330,7 +330,7 @@ $('rd').addEventListener('click',async e=>{const b=e.target.closest('button');if
   ed.querySelector('.cn').onclick=()=>ed.remove();
   ed.querySelector('.ok').onclick=()=>{const t=ed.querySelector('textarea').value.trim();st.notes=st.notes||{};if(t)st.notes[curS+':'+v]=t;else delete st.notes[curS+':'+v];save();
    const mn=$('mn'+v);mn.querySelector('span').textContent=t;mn.classList.toggle('hide',!t);ed.remove();toast(t?'Izoh saqlandi':'Izoh oʻchirildi')}}
- const txt=v=>{const d=cache[curS],x=d.verses.find(y=>y.n==v);return (x.a.join(' ')+'\n\n'+strip(T(x.t))+'\n('+strip(ref(curS,x.to?x.n+'-'+x.to:x.n))+', «Файзул-Фурқон», М. Кенжабек)').trim()};
+ const txt=v=>{const d=cache[curS],x=d.verses.find(y=>y.n==v);return (x.a.join(' ')+'\n\n'+strip(T(x.t))+'\n('+strip(ref(curS,x.to?x.n+'-'+x.to:x.n))+', «Файзул-Фурқон», Мирзо Кенжабек)').trim()};
  if(b.dataset.cp){try{await navigator.clipboard.writeText(txt(+b.dataset.cp));toast('Nusxalandi ✓')}catch(_){toast('Nusxalab boʻlmadi')}}
  if(b.dataset.sh){try{await navigator.share({text:txt(+b.dataset.sh)})}catch(_){}}
 });
