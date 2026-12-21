@@ -506,7 +506,7 @@ if(!NATIVE&&'serviceWorker' in navigator){
 
 applySet();
 getJSON('data/meta.json').then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route);
- if(NATIVE){showVer();nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
+ if(NATIVE){try{const P=window.Capacitor.Plugins;P.SystemBars&&P.SystemBars.setStyle({style:'DARK'})}catch(_){}showVer();nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
 }
 </script>
 </body>
