@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fayzul-Furqon</title>
+<meta name="claude:search" content="Qurʼoni karim maʼnolarining izohli oʻzbekcha tarjimasi ilovasi. Bosh sahifa, suralar va juzlar, qidiruv, xatchoʻplar, shaxsiy izohlar va sozlamalar boʻlimlari bor. Telefonga oʻrnatiladigan Qurʼon oʻqish ilovasi.">
+<meta name="theme-color" content="#183a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fayzul-Furqon">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0c131d);--card:light-dark(#ffffff,#152031);--ink:light-dark(#18202b,#e7ebf0);--mute:light-dark(#66707c,#9aa6b4);--line:light-dark(#e4e7ec,#243041);--deep:#183a6b;--gold:light-dark(#a77a1e,#d9ad55);--soft:light-dark(#eef2f8,#1b2940);--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.hide{display:none!important}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 3px #0000000f}
+h2{font:700 20px/1.3 "Noto Serif",serif;margin:24px 0 10px}
+.ar-font{font-family:"Amiri Quran",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding-top:env(safe-area-inset-top)}
+#top .bar{display:flex;align-items:center;gap:8px;min-height:58px}
+#top h1{font:700 17px/1.25 "Noto Serif",serif;margin:0;flex:1;padding:8px 0}
+#top button{background:transparent;border-color:#ffffff40;color:#fff;padding:0 12px}
+</style>
+<header id="top"><div class="wrap bar">
+ <button id="back" class="hide" aria-label="Orqaga">←</button>
+ <h1 id="htitle">Файзул-Фурқон</h1>
+ <button id="srchBtn" aria-label="Qidirish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+</div></header>
+
+<!-- BOSH SAHIFA -->
+<style>
+.banner{margin-top:16px;overflow:hidden;position:relative;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:190px}
+.banner .txt{padding:18px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px;z-index:1}
+.banner .ar{font:20px/1.9 "Amiri Quran",serif;color:#f1dba6;white-space:nowrap}
+.banner b{font:700 16px/1.3 "Noto Serif",serif}
+.banner small{color:#c9d4e6;font-size:13px;line-height:1.4}
+.banner .pic{position:relative;background:radial-gradient(circle at 60% 40%,#2b5592,#183a6b 70%)}
+.banner .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1;-webkit-mask-image:linear-gradient(to right,transparent,#000 28%);mask-image:linear-gradient(to right,transparent,#000 28%)}
+.banner .pic svg{position:absolute;inset:0;margin:auto;width:78%;height:78%;opacity:.9}
+.banner .cap{grid-column:1/-1;background:#c9a24a;color:#16120a;font-weight:600;font-size:14px;padding:8px 16px}
+.last{display:flex;align-items:center;gap:12px;padding:16px 18px;margin-top:14px}
+.last div{flex:1}.last b{display:block}.last span{color:var(--mute);font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.quick a,.quick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border:0;font-weight:600;font-size:15px}
+.quick svg{color:var(--deep)}:root[data-theme=dark] .quick svg{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .quick svg{color:var(--gold)}}
+.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;min-height:58px;font-weight:600}
+.fav.add{background:transparent;border:1.5px dashed var(--line);box-shadow:none;color:var(--mute);font-weight:400}
+.secHead{display:flex;align-items:center;justify-content:space-between}
+.secHead a,.secHead button{color:var(--gold);font-weight:600;font-size:15px;border:0;background:none;padding:0 4px}
+.rows{overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{width:30px;text-align:center;color:var(--mute);font-size:17px;flex:none}
+.row .t{flex:1}.row .t b{display:block;font:700 16px/1.3 "Noto Serif",serif}.row .t small{color:var(--mute);font-size:13px}
+.row .a{font:24px/1.6 "Amiri Quran",serif;color:var(--gold);direction:rtl}
+#inst{margin-top:14px;padding:14px 16px;font-size:14px;background:var(--soft)}
+.note{color:var(--mute);font-size:13px;margin:26px 0 20px}
+</style>
+<main id="v-home" class="view"><div class="wrap">
+ <div class="banner card">
+  <div class="txt">
+   <div class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+   <b class="noT" data-t="Анворул-Қуръон: Файзул-Фурқон">Анворул-Қуръон: Файзул-Фурқон</b>
+   <small class="noT" data-t="Қуръони карим маъноларининг изоҳли таржимаси">Қуръони карим маъноларининг изоҳли таржимаси</small>
+  </div>
+  <div class="pic"><img src="img/ustoz.jpg" alt="Mirzo Ahmad Xushnazar Termiziy" onload="var g=this.nextElementSibling;if(g)g.remove()" onerror="this.remove()">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d9ad55" stroke-width="1.4"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="12"/><path d="M50 8 61 39 92 50 61 61 50 92 39 61 8 50 39 39Z"/><path d="M20 20 46 34 80 20 66 46 80 80 54 66 20 80 34 54Z"/></g></svg>
+  </div>
+  <div class="cap noT" id="cap" data-t="Таржимон ва изоҳлар муаллифи: Мирзо Аҳмад Хушназар Термизий">Таржимон ва изоҳлар муаллифи: Мирзо Аҳмад Хушназар Термизий</div>
+ </div>
+ <div id="inst" class="card hide"></div>
+ <a class="last card" href="#muqaddima" style="margin-top:14px"><div><b class="noT" data-t="Таржимон муқаддимаси">Таржимон муқаддимаси</b><span class="noT" data-t="Кириш, туркий таржималар, китоб хусусиятлари ва Қуръонда номлари келган пайғамбарлар">Кириш, туркий таржималар, китоб хусусиятлари ва Қуръонда номлари келган пайғамбарлар</span></div><span aria-hidden="true" style="font-size:22px">→</span></a>
+ <a class="last card" id="lastCard" href="#s1"><div><b>Oxirgi oʻqilgan</b><span id="lastTxt">Hali oʻqilmagan — Fotihadan boshlang</span></div><span aria-hidden="true" style="font-size:22px">→</span></a>
+ <div class="quick">
+  <a class="card" href="#suralar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2Z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M10 4v6l1.5-1 1.5 1V4" fill="#c9a24a" stroke="#c9a24a"/></svg>Suralar</a>
+  <a class="card" href="#juzlar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1Z"/><path d="M12 7v12"/><path d="M6 10h3M6 13h3M15 10h3M15 13h3" stroke="#c9a24a"/></svg>Juzlar</a>
+  <button class="card" id="goBtn"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="m14 10 6-6M17 4h3v3" stroke="#c9a24a"/></svg>Tez oʻtish</button>
+ </div>
+ <div class="secHead"><h2>Koʻp oʻqiladigan suralar</h2><button id="favEdit">Tahrirlash</button></div>
+ <div class="favs" id="favs"></div>
+ <div class="secHead"><h2>Suralar</h2><a href="#suralar">Barchasi</a></div>
+ <div class="rows card" id="homeSuras"></div>
+ <div class="secHead"><h2>Juzlar</h2><a href="#juzlar">Barchasi</a></div>
+ <div class="rows card" id="homeJuz"></div>
+ <p class="note"><span class="noT src" data-t="Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)">Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)</span><br><span id="ver"></span></p>
+</div></main>
+
+<!-- SURALAR / JUZLAR -->
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:14px;margin:16px 0}
+.tabs a{text-align:center;padding:10px;border-radius:10px;font-weight:600;color:var(--mute)}
+.tabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+#filt{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:12px}
+</style>
+<main id="v-list" class="view hide"><div class="wrap">
+ <nav class="tabs"><a href="#suralar" id="tabS">Suralar</a><a href="#juzlar" id="tabJ">Juzlar</a></nav>
+ <input id="filt" type="search" placeholder="Sura nomi yoki raqami" aria-label="Surani qidirish" autocomplete="off">
+ <div class="rows card" id="listBox"></div>
+</div></main>
+
+<!-- O'QISH -->
+<style>
+.sh{text-align:center;padding:22px 0 4px}
+.sh h2{margin:0;font-size:28px;color:var(--deep)}
+.sh .shar{font:34px/1.8 "Amiri Quran",serif;color:var(--gold)}
+:root[data-theme=dark] .sh h2{color:#f1dba6}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sh h2{color:#f1dba6}}
+.sh small{color:var(--mute)}
+.basm{font:30px/2 "Amiri Quran",serif;text-align:center;color:var(--gold);margin:4px 0}
+.intro{padding:16px 18px;margin:14px 0;font:italic 15px/1.6 "Noto Serif",serif;color:var(--mute)}
+.intro p{margin:0 0 6px}
+.v{padding:16px 18px;margin-bottom:10px;scroll-margin-top:80px}
+.v.flash{box-shadow:0 0 0 2px var(--gold)}
+.vt{display:flex;align-items:center;gap:4px;margin-bottom:4px;flex-wrap:wrap}
+.vt .num{min-width:44px;height:30px;padding:0 10px;border-radius:15px;background:var(--soft);color:var(--deep);font-weight:700;font-size:14px;display:grid;place-items:center;margin-right:auto}
+:root[data-theme=dark] .vt .num{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .vt .num{color:#fff}}
+.vt button{min-height:36px;min-width:40px;padding:0 8px;font-size:14px;background:transparent;border-color:transparent;color:var(--mute)}
+.vt button[aria-pressed=true]{color:var(--gold)}
+.va{font:calc(var(--fs) * 1.55)/2.15 "Amiri Quran",serif;direction:rtl;text-align:right;margin:6px 0 12px}
+.va i{font-style:normal;color:var(--gold);font-size:.7em;padding:0 4px}
+.vx{font:var(--fs)/1.7 "Noto Serif",serif;margin:0}
+details.cm{margin-top:10px;font:calc(var(--fs) * .85)/1.65 "Noto Serif",serif;border-left:3px solid var(--gold);padding-left:12px}
+details.cm summary{cursor:pointer;color:var(--gold);font:600 14px "Noto Sans",sans-serif;min-height:34px;display:flex;align-items:center}
+details.cm p{margin:6px 0}
+.mynote{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-wrap}
+.mynote b{display:block;font-size:13px;color:var(--gold)}
+.ned{margin-top:10px}.ned textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:16px}
+.ned div{display:flex;gap:8px;margin-top:6px}.ned .ok{background:var(--deep);color:#fff;border:0}
+sup{font-size:.65em;color:var(--mute)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:20px 0 30px}.nav button{flex:1}
+</style>
+<style>
+.mq .toc{padding:6px 0;margin:14px 0}
+.mq .srcm{font:12.5px/1.5 "Noto Sans",sans-serif;color:var(--mute);margin:8px auto 0;max-width:560px}
+.src{font-size:12px;line-height:1.5}
+.mq .toc a{display:flex;gap:12px;align-items:baseline;padding:11px 16px;border-bottom:1px solid var(--line)}
+.mq .toc a:last-child{border-bottom:0}.mq .toc a span:first-child{color:var(--gold);font-weight:700;min-width:22px}
+.mq section{padding:18px 18px 8px;margin-bottom:12px;scroll-margin-top:80px}
+.mq h3{font:700 19px/1.35 "Noto Serif",serif;color:var(--deep);margin:0 0 12px}
+:root[data-theme=dark] .mq h3{color:#f1dba6}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mq h3{color:#f1dba6}}
+.mq h4{font:700 calc(var(--fs) * .95)/1.4 "Noto Serif",serif;margin:18px 0 6px;color:var(--gold)}
+.mq p{font:calc(var(--fs) * .92)/1.7 "Noto Serif",serif;margin:0 0 12px}
+.mq .poem{font-style:italic;text-align:center;margin:0 0 2px}
+.mq .sig{text-align:right;font-style:italic;color:var(--mute)}
+.mq .arb{font:28px/2 "Amiri Quran",serif;text-align:center;color:var(--gold);margin:0 0 8px}
+</style>
+<main id="v-read" class="view hide"><div class="wrap" id="rd"></div></main>
+
+<!-- QIDIRUV -->
+<style>
+#q{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px;margin-top:16px}
+.res{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res small{color:var(--gold);font-weight:700}.res span{display:block;font-family:"Noto Serif",serif}
+mark{background:light-dark(#f6e3b0,#6b5216);color:inherit;border-radius:3px}
+#prog{color:var(--mute);font-size:14px;margin:10px 0}
+</style>
+<main id="v-search" class="view hide"><div class="wrap">
+ <input id="q" type="search" placeholder="Soʻz, sura nomi yoki 2:255" autocomplete="off" aria-label="Qidirish">
+ <div id="prog"></div><h2 id="rtitle" class="hide"></h2><div class="rows card" id="rlist"></div>
+</div></main>
+
+<!-- IZOHLAR / XATCHO'PLAR -->
+<style>.empty{color:var(--mute);text-align:center;padding:40px 20px}.empty svg{display:block;margin:0 auto 10px;opacity:.5}
+.item{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item small{color:var(--gold);font-weight:700}.item p{margin:4px 0 0;font-family:"Noto Serif",serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
+<main id="v-notes" class="view hide"><div class="wrap"><h2>Izohlarim</h2><div class="rows card" id="notesBox"></div></div></main>
+<main id="v-bm" class="view hide"><div class="wrap"><h2>Xatchoʻplar</h2><div class="rows card" id="bmBox"></div></div></main>
+
+<!-- SOZLAMALAR -->
+<style>
+.set{padding:6px 16px}
+.set .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set .r:last-child{border-bottom:0}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 12px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0002}
+.prev{padding:16px 18px;margin-top:14px}
+</style>
+<main id="v-set" class="view hide"><div class="wrap">
+ <h2>Sozlamalar</h2>
+ <div class="set card">
+  <div class="r"><span>Yozuv</span><div class="seg"><button data-k="script" data-v="cyr">Кирилл</button><button data-k="script" data-v="lat" class="noT">Lotin</button><button data-k="script" data-v="new" class="noT">Yangi lotin</button></div></div>
+  <div class="r"><span>Arabcha matn</span><div class="seg"><button data-k="ar" data-v="1">Koʻrsatish</button><button data-k="ar" data-v="0">Yashirish</button></div></div>
+  <div class="r"><span>Izohlar</span><div class="seg"><button data-k="cm" data-v="1">Ochiq</button><button data-k="cm" data-v="0">Yopiq</button></div></div>
+  <div class="r"><span>Mavzu</span><div class="seg"><button data-k="theme" data-v="auto">Avto</button><button data-k="theme" data-v="light">Yorugʻ</button><button data-k="theme" data-v="dark">Tungi</button></div></div>
+  <div class="r"><span>Shrift oʻlchami</span><div class="seg"><button id="fsMinus" aria-label="Kichraytirish">A−</button><button id="fsVal" class="noT" disabled></button><button id="fsPlus" aria-label="Kattalashtirish">A+</button></div></div>
+ </div>
+ <div class="prev card"><div class="va" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><p class="vx noT" id="prevTxt"></p></div>
+ <a class="last card" href="#muqaddima" style="margin-top:14px"><div><b>Kitob haqida</b><span>Tarjimon muqaddimasi</span></div><span aria-hidden="true" style="font-size:22px">→</span></a>
+ <p class="note">Ilova avtomatik yangilanadi. <span id="ver2"></span></p>
+</div></main>
+
+<!-- TEZ O'TISH OYNASI -->
+<style>
+#dlg{position:fixed;inset:0;background:#0007;z-index:20;display:grid;place-items:end center;padding:0}
+#dlg .box{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#dlg h3{margin:0 0 12px;font:700 18px "Noto Serif",serif}
+#dlg label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+#dlg select,#dlg input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+#dlg .btns{display:flex;gap:10px;margin-top:16px}#dlg .btns button{flex:1}#dlg .ok{background:var(--deep);color:#fff;border:0}
+#dlg .chips{display:flex;flex-wrap:wrap;gap:8px;max-height:50vh;overflow:auto}
+#dlg .chips button{min-height:40px}
+#dlg .chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+</style>
+<div id="dlg" class="hide" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
+
+<!-- PASTKI MENYU -->
+<style>
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+#tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;font-size:11.5px;color:var(--mute);min-height:58px}
+#tabbar a.on{color:var(--deep);font-weight:700}
+:root[data-theme=dark] #tabbar a.on{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #tabbar a.on{color:var(--gold)}}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16120a;font-weight:700;padding:12px 18px;border-radius:12px;z-index:30;box-shadow:0 4px 18px #0004;white-space:nowrap}
+</style>
+<nav id="tabbar" aria-label="Asosiy menyu">
+ <a href="#" data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Bosh sahifa</a>
+ <a href="#suralar" data-tab="list"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1Z"/><path d="M12 7v12"/></svg>Oʻqish</a>
+ <a href="#izohlar" data-tab="notes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Izohlarim</a>
+ <a href="#xatchoplar" data-tab="bm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>Xatchoʻplar</a>
+ <a href="#sozlamalar" data-tab="set"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Sozlamalar</a>
+</nav>
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const st={script:'cyr',ar:'1',cm:'0',fs:18,theme:'auto',last:null,bm:[],notes:{},fav:[36,56,67]};
+try{Object.assign(st,JSON.parse(localStorage.getItem('ff-set')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ff-set',JSON.stringify(st))}catch(e){}};
+let SUR=[],JUZ=[],cache={},curS=null,allLoaded=false;
+
+// Kirill -> lotin (amaldagi va yangi alifbo)
+const M={а:'a',б:'b',в:'v',г:'g',д:'d',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'ʼ',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
+const MN=Object.assign({},M,{ч:'ç',ш:'ş',щ:'ş',ў:'ö',ғ:'ğ'});
+const V='аеёиоуэюяўАЕЁИОУЭЮЯЎ';
+function lat(s,nw){const MM=nw?MN:M;s=s.replace(/франц/g,'франс').replace(/Франц/g,'Франс');
+ // tartib sonlar: lotin imlosida chiziqcha (2026-yil, 17-aprel, 18-asr)
+ const MO='январ|феврал|март|апрел|май|июн|июл|август|сентябр|октябр|ноябр|декабр';
+ s=s.replace(/((?:милодий|ҳижрий|милоддан (?:олдинги|аввалги)|эрамиздан (?:олдинги|аввалги))\s+\d{3,4})\s+(?=йил)/giu,'$1-')
+  .replace(/(\d{3,4})\s+(?=йил(?:и|да|дан|гача|лар))/giu,'$1-')
+  .replace(new RegExp('(\\d{3,4})\\s+(?=йил,?\\s+\\d{1,2}[\\s-]+(?:'+MO+'))','giu'),'$1-')
+  .replace(new RegExp('(^|[^\\d:./])(\\d{1,2})\\s+(?=(?:'+MO+'))','giu'),'$1$2-')
+  .replace(/(^|[^\d:./])(\d{1,2})\s+(?=аср)/giu,'$1$2-')
+  .replace(/(\d{3,4})(\s+ёки\s+\d{3,4}-йил)/gu,'$1-$2')
+  .replace(/([Сс])ентябр/gu,'$1ентабр').replace(/([Оо])ктябр/gu,'$1ктабр');let o='';
+ for(let i=0;i<s.length;i++){const c=s[i],l=c.toLowerCase(),up=c!==l,p=s[i-1]||' ',n=s[i+1]||'';let r;
+ if(l==='е')r=(!/[\p{L}]/u.test(p)||V.includes(p)||'ъьЪЬ'.includes(p))?'ye':'e';
+ else if(l==='с'&&n.toLowerCase()==='ҳ')r=nw?'s':'sʼ';
+ else if(l==='ъ'&&p.toLowerCase()==='ў')r='';
+ else if(l==='ц')r=V.includes(p)?'ts':'s';
+ else if(l in MM)r=MM[l];else{o+=c;continue}
+ if(up&&r){r=(n&&n!==n.toLowerCase()&&/[\p{L}]/u.test(n))?r.toUpperCase():r[0].toUpperCase()+r.slice(1)}
+ o+=r}return o}
+const isLat=()=>st.script!=='cyr';
+const T=h=>isLat()?h.replace(/(^|>)([^<]+)/g,(m,a,b)=>a+lat(b,st.script==='new')):h;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>h.replace(/<sup>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
+const nm=n=>'<span class="noT">'+T(esc(SUR[n-1].name))+'</span>';
+const ref=(s,v)=>nm(s)+' '+s+':'+v;
+const arNum=n=>n.toLocaleString('ar-EG');
+const place=p=>p==='Макка'?(isLat()?'Makkiy':'Маккий'):(isLat()?'Madaniy':'Маданий');
+
+// lotin -> kirill (interfeys matnlari uchun)
+const LC={a:'а',b:'б',d:'д',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'ц',w:'в'};
+const DG={sh:'ш',ch:'ч',yo:'ё',yu:'ю',ya:'я',ye:'е'};
+function cyr(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],l=c.toLowerCase(),up=c!==l,n=s[i+1]||'',nl=n.toLowerCase();let r=null,k=1;
+ if((l==='o'||l==='g')&&/[ʻ'‘`]/.test(n)){r=l==='o'?'ў':'ғ';k=2}
+ else if(DG[l+nl]){r=DG[l+nl];k=2}
+ else if(l==='e'){const p=s[i-1]||' ';r=/[A-Za-zʻ'А-Яа-яЁёЎўҚқҒғҲҳ]/.test(p)?'е':'э'}
+ else if(c==='ʼ'){r='ъ'}
+ else if(LC[l])r=LC[l];
+ if(r===null){o+=c;continue}
+ if(up)r=(k===2&&n!==nl)?r.toUpperCase():r.toUpperCase();
+ o+=r;i+=k-1}return o}
+function toNew(t){return t.replace(/([OoGg])[ʻ'‘`]/g,(m,x)=>({O:'Ö',o:'ö',G:'Ğ',g:'ğ'})[x]).replace(/S[Hh]/g,'Ş').replace(/sh/g,'ş').replace(/C[Hh]/g,'Ç').replace(/ch/g,'ç')}
+const U=t=>st.script==='cyr'?cyr(t):st.script==='new'?toNew(t):t;
+const ORIG=new WeakMap(),AORIG=new WeakMap();
+function localize(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.noT,script,style,[lang=ar],#htitleSkip')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){if(!/[A-Za-z]/.test(n.nodeValue)&&!ORIG.has(n))continue;
+  let m=ORIG.get(n);if(!m||n.nodeValue!==m.out)m={src:n.nodeValue};m.out=U(m.src);ORIG.set(n,m);if(n.nodeValue!==m.out)n.nodeValue=m.out}
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{let m=AORIG.get(e);if(!m)AORIG.set(e,m={p:e.getAttribute('placeholder'),a:e.getAttribute('aria-label')});
+  if(m.p!==null)e.setAttribute('placeholder',U(m.p));if(m.a!==null)e.setAttribute('aria-label',U(m.a))})}
+let lt;new MutationObserver(()=>{clearTimeout(lt);lt=setTimeout(()=>localize(document.body),0)}).observe(document.body,{childList:true,subtree:true});
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2500)}
+
+function applySet(){const r=document.documentElement;r.style.setProperty('--fs',st.fs+'px');
+ if(st.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',st.theme);
+ $('fsVal').textContent=st.fs+'px';
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+ $('prevTxt').innerHTML=T('<b>Ҳамд</b> (мақтов ва мадҳнинг барча тури) <b>оламларнинг</b> (ягона) <b>Рабби бўлган Аллоҳ учундир.</b>');
+ $('prevTxt').closest('.prev').querySelector('.va').classList.toggle('hide',st.ar!=='1');localize(document.body)}
+
+async function load(n){if(cache[n])return cache[n];const r=await fetch('data/'+n+'.json');return cache[n]=await r.json()}
+
+const suraRow=s=>`<a class="row" href="#s${s.n}"><span class="n">${s.n}</span><span class="t"><b>${nm(s.n)}</b><small>${place(s.place)}, ${s.count} oyat</small></span><span class="a">${esc(s.ar)}</span></a>`;
+const juzRow=j=>`<a class="row" href="#s${j.s}-v${j.v}"><span class="n">${j.n}</span><span class="t"><b>${j.n}-juz</b><small>${nm(j.s)} ${j.s}:${j.v} dan</small></span><span class="a">${'الجزء '+arNum(j.n)}</span></a>`;
+
+// ---- Ko'rinishlar ----
+function show(v,title,back){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('hide',e.id!=='v-'+v));
+ $('htitle').innerHTML=title;$('back').classList.toggle('hide',!back);
+ const tab={home:'home',list:'list',read:'list',search:'',notes:'notes',bm:'bm',set:'set'}[v];
+ document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab))}
+
+function renderHome(){
+ if(st.last){const[s,v]=st.last;$('lastCard').href='#s'+s+'-v'+v;$('lastTxt').innerHTML=nm(s)+' surasi, '+v+'-oyat'}
+ $('favs').innerHTML=(st.fav||[]).map(n=>`<a class="fav card" href="#s${n}"><span>${nm(n)}</span><span aria-hidden="true">›</span></a>`).join('')+
+  Array.from({length:Math.max(1,4-(st.fav||[]).length)},()=>`<button class="fav card add" data-addfav>Yangi qoʻshish <span aria-hidden="true">⊕</span></button>`).join('');
+ $('homeSuras').innerHTML=SUR.slice(0,3).map(suraRow).join('');
+ $('homeJuz').innerHTML=JUZ.slice(0,3).map(juzRow).join('');
+ show('home',T('Анворул-Қуръон: Файзул-Фурқон'),false)}
+
+function renderList(kind){
+ $('tabS').classList.toggle('on',kind==='s');$('tabJ').classList.toggle('on',kind==='j');
+ $('filt').classList.toggle('hide',kind!=='s');
+ const f=$('filt').value.trim().toLowerCase();
+ const xr=`<a class="row" href="#xatm"><span class="n">۞</span><span class="t"><b class="noT">${T('Хатмона дуоси')}</b><small>Qurʼon xatmidan soʻng oʻqiladigan duo</small></span><span class="a">دعاء الختم</span></a>`;
+ const mr=`<a class="row" href="#muqaddima"><span class="n">۞</span><span class="t"><b class="noT">${T('Муқаддима')}</b><small>Tarjimon muqaddimasi</small></span><span class="a">المقدمة</span></a>`;
+ $('listBox').innerHTML=kind==='s'?((!f||'муқаддима muqaddima'.includes(f))?mr:'')+SUR.filter(s=>!f||String(s.n)===f||s.name.toLowerCase().includes(f)||lat(s.name).toLowerCase().includes(f)).map(suraRow).join('')+((!f||'хатмона дуоси xatmona duosi xatm duo'.includes(f))?xr:''):JUZ.map(juzRow).join('');
+ show('list',kind==='s'?'Suralar':'Juzlar',false)}
+
+async function renderSura(n,vgo){
+ show('read',n+'. '+nm(n),true);
+ if(curS!==n){$('rd').innerHTML='<p class="note">Yuklanmoqda…</p>';
+  const d=await load(n);curS=n;
+  const vs=d.verses.map(v=>{const num=v.to?v.n+'–'+v.to:v.n,k=n+':'+v.n,isB=(st.bm||[]).some(b=>b[0]==n&&b[1]==v.n),note=(st.notes||{})[k];
+   const ar=st.ar==='1'?`<div class="va" lang="ar">${v.a.map((a,i)=>esc(a)+'<i>﴿'+arNum(v.n+i)+'﴾</i>').join(' ')}</div>`:'';
+   const cm=v.c?`<details class="cm" ${st.cm==='1'?'open':''}><summary>Izoh</summary><div class="noT">${v.c.map(p=>'<p>'+T(p)+'</p>').join('')}</div></details>`:'';
+   return `<article class="v card" id="v${v.n}" data-n="${v.n}"><div class="vt"><span class="num">${n}:${num}</span><button data-bm="${v.n}" aria-pressed="${isB}" aria-label="Xatchoʻp">${isB?'★':'☆'}</button><button data-note="${v.n}" aria-label="Izoh yozish">✎</button><button data-cp="${v.n}" aria-label="Nusxalash">⧉</button>${navigator.share?`<button data-sh="${v.n}" aria-label="Ulashish">⤴</button>`:''}</div>${ar}<p class="vx noT">${T(v.t)}</p>${cm}<div class="mynote ${note?'':'hide'}" id="mn${v.n}"><b>Mening izohim</b><span class="noT">${esc(note||'')}</span></div></article>`}).join('');
+  $('rd').innerHTML=`<div class="sh"><div class="shar">${esc(SUR[n-1].ar)}</div><h2>${nm(n)}</h2><small>${n}-sura · ${place(SUR[n-1].place)} · ${SUR[n-1].count} oyat</small></div>${n!==1&&n!==9?'<div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':''}<div class="intro card noT">${d.intro.map(p=>'<p>'+T(p)+'</p>').join('')}</div>${vs}<div class="nav">${n>1?`<button data-go="${n-1}">← ${nm(n-1)}</button>`:'<span></span>'}${n<114?`<button data-go="${n+1}">${nm(n+1)} →</button>`:`<button data-xatm="1"><span class="noT">${T('Хатмона дуоси')}</span> →</button>`}</div>`}
+ const el=vgo&&$('v'+vgo);if(el){el.scrollIntoView();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(!vgo)scrollTo(0,0);
+ st.last=[n,vgo||1];save()}
+
+
+async function renderXatm(){curS=null;show('read','<span class="noT">'+T('Хатмона дуоси')+'</span>',true);
+ const r=await fetch('data/xatm.json'),d=await r.json();
+ $('rd').innerHTML=`<div class="sh"><div class="shar">دعاء ختم القرآن</div><h2 class="noT">${T(esc(d.title))}</h2><small class="noT">${T(esc(d.head))}</small></div><div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><article class="v card"><div class="noT">${d.p.map(x=>'<p class="vx" style="margin:0 0 14px">'+T(x)+'</p>').join('')}</div></article><div class="nav"><button data-go="114">← ${nm(114)}</button><span></span></div>`;
+ scrollTo(0,0)}
+
+const SRC='Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)';
+async function renderMuq(sec){curS=null;
+ const r=await fetch('data/muqaddima.json'),d=await r.json();
+ show('read','<span class="noT">'+T(esc(d.title))+'</span>',true);
+ const B=b=>b.k==='ar'?`<div class="arb" lang="ar">${b.t}</div>`:b.k==='s'?`<h4>${T(b.t)}</h4>`:b.k==='poem'?`<p class="poem">${T(b.t)}</p>`:b.k==='sig'?`<p class="sig">${T(b.t)}</p>`:`<p>${T(b.t)}</p>`;
+ $('rd').innerHTML=`<div class="mq"><div class="sh"><h2 class="noT">${T(esc(d.title))}</h2><small class="noT">${T(esc(d.sub))}</small><p class="noT srcm">${T(SRC)}</p></div>
+ <nav class="toc card noT">${d.s.map((x,i)=>`<a href="#muqaddima-${i+1}"><span>${i+1}</span><span>${T(esc(x.title))}</span></a>`).join('')}</nav>
+ ${d.s.map((x,i)=>`<section class="card noT" id="m${i+1}"><h3>${i+1}. ${T(esc(x.title))}</h3>${x.b.map(B).join('')}</section>`).join('')}</div>`;
+ const el=sec&&$('m'+sec);if(el)el.scrollIntoView();else scrollTo(0,0)}
+function renderNotes(){const ks=Object.keys(st.notes||{}).filter(k=>st.notes[k]).sort((a,b)=>{const[x,y]=a.split(':').map(Number),[p,q]=b.split(':').map(Number);return x-p||y-q});
+ $('notesBox').innerHTML=ks.length?ks.map(k=>{const[s,v]=k.split(':');return `<a class="item" href="#s${s}-v${v}"><small>${ref(+s,v)}</small><p class="noT">${esc(st.notes[k])}</p></a>`}).join(''):'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Hali izoh yoʻq. Oyat yonidagi ✎ tugmasi bilan oʻz izohingizni yozing.</div>';
+ show('notes','Izohlarim',false)}
+async function renderBm(){const bm=st.bm||[];
+ $('bmBox').innerHTML=bm.length?'':'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>Hali xatchoʻp yoʻq. Oyat yonidagi ☆ tugmasini bosing.</div>';
+ show('bm','Xatchoʻplar',false);
+ if(bm.length){const items=await Promise.all(bm.map(async([s,v])=>{const d=await load(s),x=d.verses.find(y=>y.n==v);return `<a class="item" href="#s${s}-v${v}"><small>${ref(s,v)}</small><p class="noT">${x?esc(strip(T(x.t))):''}</p></a>`}));$('bmBox').innerHTML=items.join('')}}
+
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^s(\d+)(?:-v(\d+))?$/);
+ closeDlg();
+ if(m&&+m[1]>=1&&+m[1]<=114)return renderSura(+m[1],m[2]?+m[2]:null);
+ curS=curS;window.scrollTo(0,0);
+ if(h==='xatm')return renderXatm();
+ {const mm=h.match(/^muqaddima(?:-(\d))?$/);if(mm)return renderMuq(mm[1]?+mm[1]:null)}
+ if(h==='suralar')return renderList('s');
+ if(h==='juzlar')return renderList('j');
+ if(h==='izohlar')return renderNotes();
+ if(h==='xatchoplar')return renderBm();
+ if(h==='sozlamalar'){show('set','Sozlamalar',false);return}
+ if(h==='qidiruv'){show('search','Qidiruv',true);setTimeout(()=>$('q').focus(),50);return}
+ renderHome()}
+
+// oxirgi o'qilgan oyatni kuzatish
+let to;addEventListener('scroll',()=>{if($('v-read').classList.contains('hide')||!curS)return;clearTimeout(to);to=setTimeout(()=>{
+ const a=[...document.querySelectorAll('.v')].find(e=>e.getBoundingClientRect().bottom>110);if(a){st.last=[curS,+a.dataset.n];save()}},300)},{passive:true});
+
+// oyat tugmalari
+$('rd').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)location.hash='s'+b.dataset.go;
+ if(b.dataset.xatm)location.hash='xatm';
+ if(b.dataset.bm){const v=+b.dataset.bm;st.bm=st.bm||[];const i=st.bm.findIndex(x=>x[0]==curS&&x[1]==v);
+  if(i>=0)st.bm.splice(i,1);else st.bm.push([curS,v]);save();const on=i<0;b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';toast(on?'Xatchoʻp qoʻshildi':'Xatchoʻp olib tashlandi')}
+ if(b.dataset.note){const v=+b.dataset.note,art=$('v'+v);let ed=art.querySelector('.ned');if(ed){ed.remove();return}
+  ed=document.createElement('div');ed.className='ned';ed.innerHTML=`<textarea aria-label="Izoh matni" placeholder="Bu oyat haqida izohingiz…">${esc((st.notes||{})[curS+':'+v]||'')}</textarea><div><button class="ok">Saqlash</button><button class="cn">Bekor qilish</button></div>`;
+  art.appendChild(ed);ed.querySelector('textarea').focus();
+  ed.querySelector('.cn').onclick=()=>ed.remove();
+  ed.querySelector('.ok').onclick=()=>{const t=ed.querySelector('textarea').value.trim();st.notes=st.notes||{};if(t)st.notes[curS+':'+v]=t;else delete st.notes[curS+':'+v];save();
+   const mn=$('mn'+v);mn.querySelector('span').textContent=t;mn.classList.toggle('hide',!t);ed.remove();toast(t?'Izoh saqlandi':'Izoh oʻchirildi')}}
+ const txt=v=>{const d=cache[curS],x=d.verses.find(y=>y.n==v);return (x.a.join(' ')+'\n\n'+strip(T(x.t))+'\n('+strip(ref(curS,x.to?x.n+'-'+x.to:x.n))+', '+T('«Файзул-Фурқон», Мирзо Кенжабек')+')').trim()};
+ if(b.dataset.cp){try{await navigator.clipboard.writeText(txt(+b.dataset.cp));toast('Nusxalandi ✓')}catch(_){toast('Nusxalab boʻlmadi')}}
+ if(b.dataset.sh){try{await navigator.share({text:txt(+b.dataset.sh)})}catch(_){}}
+});
+
+// tez o'tish va sevimli suralar oynasi
+function openDlg(html){$('dlgBox').innerHTML=html;$('dlg').classList.remove('hide')}
+function closeDlg(){$('dlg').classList.add('hide')}
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('.cn'))closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('goBtn').onclick=()=>{openDlg(`<h3>Tez oʻtish</h3><label for="gS">Sura</label><select id="gS">${SUR.map(s=>`<option value="${s.n}">${s.n}. ${nm(s.n)}</option>`).join('')}</select><label for="gV">Oyat</label><input id="gV" type="number" inputmode="numeric" min="1" value="1"><div class="btns"><button class="cn">Bekor qilish</button><button class="ok" id="gOk">Oʻtish</button></div>`);
+ const sel=$('gS'),inp=$('gV');if(st.last)sel.value=st.last[0];const lim=()=>inp.max=SUR[sel.value-1].count;lim();sel.onchange=()=>{lim();inp.value=1};
+ $('gOk').onclick=()=>{const s=+sel.value,v=Math.min(Math.max(1,+inp.value||1),SUR[s-1].count);location.hash='s'+s+'-v'+v}};
+function favDlg(){const sel=new Set(st.fav||[]);
+ openDlg(`<h3>Koʻp oʻqiladigan suralar</h3><p style="margin:0 0 10px;color:var(--mute);font-size:14px">Bosh sahifada koʻrinadigan suralarni tanlang.</p><div class="chips">${SUR.map(s=>`<button data-f="${s.n}" aria-pressed="${sel.has(s.n)}">${s.n}. ${nm(s.n)}</button>`).join('')}</div><div class="btns"><button class="cn">Bekor qilish</button><button class="ok" id="fOk">Saqlash</button></div>`);
+ $('dlgBox').querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=+b.dataset.f;if(sel.has(n))sel.delete(n);else sel.add(n);b.setAttribute('aria-pressed',sel.has(n))};
+ $('fOk').onclick=()=>{st.fav=[...sel];save();closeDlg();renderHome()}}
+$('favEdit').onclick=favDlg;$('favs').addEventListener('click',e=>{if(e.target.closest('[data-addfav]'))favDlg()});
+
+$('back').onclick=()=>{if(history.length>1)history.back();else location.hash=''};
+$('srchBtn').onclick=()=>location.hash='qidiruv';
+$('filt').addEventListener('input',()=>renderList('s'));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;save();applySet();curS=null;cacheRe()});
+function cacheRe(){if(!$('v-home').classList.contains('hide'))renderHome()}
+$('fsMinus').onclick=()=>{st.fs=Math.max(14,st.fs-1);save();applySet()};
+$('fsPlus').onclick=()=>{st.fs=Math.min(30,st.fs+1);save();applySet()};
+
+// qidiruv
+let qt;
+async function loadAll(){if(allLoaded)return;let k=0;
+ await Promise.all(SUR.map(s=>load(s.n).then(()=>{k++;$('prog').textContent='Matn yuklanmoqda: '+k+' / 114'})));allLoaded=true;$('prog').textContent=''}
+async function doSearch(){
+ const q=$('q').value.trim(),rt=$('rtitle');
+ if(q.length<2){$('rlist').innerHTML='';rt.classList.add('hide');return}
+ const rm=q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/);
+ if(rm){$('rlist').innerHTML=`<a class="res" href="#s${rm[1]}-v${rm[2]}"><small>${esc(rm[1])}:${esc(rm[2])}</small><span>Shu oyatga oʻtish →</span></a>`;return}
+ const nz=x=>x.toLowerCase().replace(/[ʻʼ'‘’`]/g,"'"),qL=/[a-zöğşç]/i.test(q);
+ const sn=SUR.filter(s=>[s.name,lat(s.name),lat(s.name,1)].some(x=>nz(x).includes(nz(q))||nz(x).includes(nz(toNew(q)))));
+ await loadAll();
+ const out=[],nw=st.script==='new';
+ const tries=qL?(nw?[[1,nz(toNew(q))],[0,nz(q)]]:[[0,nz(q)],[1,nz(toNew(q))]]):[[-1,nz(q)]];
+ for(const s of SUR){const d=cache[s.n];for(const v of d.verses){const raw=strip(v.t);let hit=null;
+  for(const[k,qq]of tries){const t=k<0?raw:lat(raw,k===1),i=nz(t).indexOf(qq);if(i>=0){hit=[s.n,v.n,t,i,qq.length,k];break}}
+  if(hit){out.push(hit);if(out.length>=200)break}}if(out.length>=200)break}
+ const D=(x,k)=>esc(k<0&&isLat()?lat(x,nw):x);
+ rt.classList.remove('hide');rt.textContent='Natijalar: '+(out.length>=200?'200+':out.length);
+ $('rlist').innerHTML=sn.map(s=>`<a class="res" href="#s${s.n}"><small>Sura</small><span>${s.n}. ${nm(s.n)}</span></a>`).join('')+
+  out.map(([s,v,t,i,ql,k])=>{const a=Math.max(0,i-70),s2=t.slice(a,i+ql+110),j=i-a;
+   return `<a class="res" href="#s${s}-v${v}"><small>${ref(s,v)}</small><span class="noT">${a?'…':''}${D(s2.slice(0,j),k)}<mark>${D(s2.slice(j,j+ql),k)}</mark>${D(s2.slice(j+ql),k)}…</span></a>`}).join('')||(sn.length?'':'<div class="empty">Hech narsa topilmadi.</div>');
+}
+$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(doSearch,350)});
+
+// o'rnatish yo'riqnomasi
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(!sa){const i=$('inst');i.classList.remove('hide');
+  i.innerHTML=ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b class="noT">Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> <span class="noT">Chrome</span> menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.'}}
+
+// avtomatik yangilanish
+if('serviceWorker' in navigator){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ver){$('ver').textContent='Versiya: '+e.data.ver;$('ver2').textContent='Versiya: '+e.data.ver}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){try{sessionStorage.setItem('ff-upd','1')}catch(_){}location.reload()}});
+ navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('ver'));
+ try{if(sessionStorage.getItem('ff-upd')){sessionStorage.removeItem('ff-upd');setTimeout(()=>toast('Ilova yangilandi ✓'),600)}}catch(_){}
+}
+
+applySet();
+fetch('data/meta.json').then(r=>r.json()).then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route)});
+}
+</script>
+</body>
+</html>

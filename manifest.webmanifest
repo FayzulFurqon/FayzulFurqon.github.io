@@ -1,0 +1,16 @@
+{
+  "name": "Анворул-Қуръон: Файзул-Фурқон",
+  "short_name": "Fayzul-Furqon",
+  "description": "Qurʼoni karim maʼnolarining izohli tarjimasi. Tarjimon: Mirzo Kenjabek",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#183a6b",
+  "theme_color": "#183a6b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
