@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fayzul-Furqon">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0c131d);--card:light-dark(#ffffff,#152031);--ink:light-dark(#18202b,#e7ebf0);--mute:light-dark(#66707c,#9aa6b4);--line:light-dark(#e4e7ec,#243041);--deep:#183a6b;--gold:light-dark(#a77a1e,#d9ad55);--soft:light-dark(#eef2f8,#1b2940);--fs:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -312,7 +312,38 @@ function applySet(){const r=document.documentElement;r.style.setProperty('--fs',
  $('prevTxt').innerHTML=T('<b>Ҳамд</b> (мақтов ва мадҳнинг барча тури) <b>оламларнинг</b> (ягона) <b>Рабби бўлган Аллоҳ учундир.</b>');
  $('prevTxt').closest('.prev').querySelector('.va').classList.toggle('hide',st.ar!=='1');localize(document.body)}
 
-async function load(n){if(cache[n])return cache[n];const r=await fetch('data/'+n+'.json');return cache[n]=await r.json()}
+
+// ---- Ma'lumot olish: do'kon ilovasida yangilangan matn telefonda (IndexedDB) saqlanadi ----
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const REMOTE='https://fayzulfurqon.github.io/';
+const IDB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{try{const r=indexedDB.open('ff-data',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))},
+ async get(k){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)})}catch(e){return undefined}},
+ async putAll(o){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('f','readwrite'),st=t.objectStore('f');for(const k in o)st.put(o[k],k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}};
+async function getJSON(path){
+ if(NATIVE){let dv=null;try{dv=localStorage.getItem('ff-dv')}catch(_){}
+  if(dv){const t=await IDB.get(path);if(t)return JSON.parse(t)}}
+ const r=await fetch(path);return r.json()}
+const vcmp=(a,b)=>{const x=String(a).match(/\d+/g).map(Number),y=String(b).match(/\d+/g).map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+async function nativeUpdate(){
+ if(!NATIVE)return;
+ try{
+  const loc=await (await fetch('version.json')).json();
+  let cur=null;try{cur=localStorage.getItem('ff-dv')}catch(_){}
+  cur=cur||loc.v;
+  const rem=await (await fetch(REMOTE+'version.json?t='+Date.now(),{cache:'no-store'})).json();
+  if(!rem||!rem.v||vcmp(rem.v,cur)<=0)return;
+  const out={};
+  for(const f of rem.files){const r=await fetch(REMOTE+f+'?v='+encodeURIComponent(rem.v),{cache:'no-store'});if(!r.ok)return;const t=await r.text();JSON.parse(t);out[f]=t}
+  await IDB.putAll(out);try{localStorage.setItem('ff-dv',rem.v)}catch(_){}
+  cache={};allLoaded=false;
+  const d=await getJSON('data/meta.json');SUR=d.suras;JUZ=d.juz;curS=null;route();
+  setTimeout(()=>toast('Matn yangilandi ✓'),300);showVer();
+ }catch(e){}
+}
+async function showVer(){let v=null;try{v=localStorage.getItem('ff-dv')}catch(_){}
+ if(!v){try{v=(await (await fetch('version.json')).json()).v}catch(_){}}
+ if(v){$('ver').textContent='Versiya: '+v;$('ver2').textContent='Versiya: '+v}}
+async function load(n){if(cache[n])return cache[n];return cache[n]=await getJSON('data/'+n+'.json')}
 
 const suraRow=s=>`<a class="row" href="#s${s.n}"><span class="n">${s.n}</span><span class="t"><b>${nm(s.n)}</b><small>${place(s.place)}, ${s.count} oyat</small></span><span class="a">${esc(s.ar)}</span></a>`;
 const juzRow=j=>`<a class="row" href="#s${j.s}-v${j.v}"><span class="n">${j.n}</span><span class="t"><b>${j.n}-juz</b><small>${nm(j.s)} ${j.s}:${j.v} dan</small></span><span class="a">${'الجزء '+arNum(j.n)}</span></a>`;
@@ -347,20 +378,20 @@ async function renderSura(n,vgo){
   const vs=d.verses.map(v=>{const num=v.to?v.n+'–'+v.to:v.n,k=n+':'+v.n,isB=(st.bm||[]).some(b=>b[0]==n&&b[1]==v.n),note=(st.notes||{})[k];
    const ar=st.ar==='1'?`<div class="va" lang="ar">${v.a.map((a,i)=>esc(a)+'<i>﴿'+arNum(v.n+i)+'﴾</i>').join(' ')}</div>`:'';
    const cm=v.c?`<details class="cm" ${st.cm==='1'?'open':''}><summary>Izoh</summary><div class="noT">${v.c.map(p=>'<p>'+T(p)+'</p>').join('')}</div></details>`:'';
-   return `<article class="v card" id="v${v.n}" data-n="${v.n}"><div class="vt"><span class="num">${n}:${num}</span><button data-bm="${v.n}" aria-pressed="${isB}" aria-label="Xatchoʻp">${isB?'★':'☆'}</button><button data-note="${v.n}" aria-label="Izoh yozish">✎</button><button data-cp="${v.n}" aria-label="Nusxalash">⧉</button>${navigator.share?`<button data-sh="${v.n}" aria-label="Ulashish">⤴</button>`:''}</div>${ar}<p class="vx noT">${T(v.t)}</p>${cm}<div class="mynote ${note?'':'hide'}" id="mn${v.n}"><b>Mening izohim</b><span class="noT">${esc(note||'')}</span></div></article>`}).join('');
+   return `<article class="v card" id="v${v.n}" data-n="${v.n}"><div class="vt"><span class="num">${n}:${num}</span><button data-bm="${v.n}" aria-pressed="${isB}" aria-label="Xatchoʻp">${isB?'★':'☆'}</button><button data-note="${v.n}" aria-label="Izoh yozish">✎</button><button data-cp="${v.n}" aria-label="Nusxalash">⧉</button>${(navigator.share||NATIVE)?`<button data-sh="${v.n}" aria-label="Ulashish">⤴</button>`:''}</div>${ar}<p class="vx noT">${T(v.t)}</p>${cm}<div class="mynote ${note?'':'hide'}" id="mn${v.n}"><b>Mening izohim</b><span class="noT">${esc(note||'')}</span></div></article>`}).join('');
   $('rd').innerHTML=`<div class="sh"><div class="shar">${esc(SUR[n-1].ar)}</div><h2>${nm(n)}</h2><small>${n}-sura · ${place(SUR[n-1].place)} · ${SUR[n-1].count} oyat</small></div>${n!==1&&n!==9?'<div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':''}<div class="intro card noT">${d.intro.map(p=>'<p>'+T(p)+'</p>').join('')}</div>${vs}<div class="nav">${n>1?`<button data-go="${n-1}">← ${nm(n-1)}</button>`:'<span></span>'}${n<114?`<button data-go="${n+1}">${nm(n+1)} →</button>`:`<button data-xatm="1"><span class="noT">${T('Хатмона дуоси')}</span> →</button>`}</div>`}
  const el=vgo&&$('v'+vgo);if(el){el.scrollIntoView();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(!vgo)scrollTo(0,0);
  st.last=[n,vgo||1];save()}
 
 
 async function renderXatm(){curS=null;show('read','<span class="noT">'+T('Хатмона дуоси')+'</span>',true);
- const r=await fetch('data/xatm.json'),d=await r.json();
+ const d=await getJSON('data/xatm.json');
  $('rd').innerHTML=`<div class="sh"><div class="shar">دعاء ختم القرآن</div><h2 class="noT">${T(esc(d.title))}</h2><small class="noT">${T(esc(d.head))}</small></div><div class="basm" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><article class="v card"><div class="noT">${d.p.map(x=>'<p class="vx" style="margin:0 0 14px">'+T(x)+'</p>').join('')}</div></article><div class="nav"><button data-go="114">← ${nm(114)}</button><span></span></div>`;
  scrollTo(0,0)}
 
 const SRC='Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)';
 async function renderMuq(sec){curS=null;
- const r=await fetch('data/muqaddima.json'),d=await r.json();
+ const d=await getJSON('data/muqaddima.json');
  show('read','<span class="noT">'+T(esc(d.title))+'</span>',true);
  const B=b=>b.k==='ar'?`<div class="arb" lang="ar">${b.t}</div>`:b.k==='s'?`<h4>${T(b.t)}</h4>`:b.k==='poem'?`<p class="poem">${T(b.t)}</p>`:b.k==='sig'?`<p class="sig">${T(b.t)}</p>`:`<p>${T(b.t)}</p>`;
  $('rd').innerHTML=`<div class="mq"><div class="sh"><h2 class="noT">${T(esc(d.title))}</h2><small class="noT">${T(esc(d.sub))}</small><p class="noT srcm">${T(SRC)}</p></div>
@@ -407,8 +438,8 @@ $('rd').addEventListener('click',async e=>{const b=e.target.closest('button');if
   ed.querySelector('.ok').onclick=()=>{const t=ed.querySelector('textarea').value.trim();st.notes=st.notes||{};if(t)st.notes[curS+':'+v]=t;else delete st.notes[curS+':'+v];save();
    const mn=$('mn'+v);mn.querySelector('span').textContent=t;mn.classList.toggle('hide',!t);ed.remove();toast(t?'Izoh saqlandi':'Izoh oʻchirildi')}}
  const txt=v=>{const d=cache[curS],x=d.verses.find(y=>y.n==v);return (x.a.join(' ')+'\n\n'+strip(T(x.t))+'\n('+strip(ref(curS,x.to?x.n+'-'+x.to:x.n))+', '+T('«Файзул-Фурқон», Мирзо Кенжабек')+')').trim()};
- if(b.dataset.cp){try{await navigator.clipboard.writeText(txt(+b.dataset.cp));toast('Nusxalandi ✓')}catch(_){toast('Nusxalab boʻlmadi')}}
- if(b.dataset.sh){try{await navigator.share({text:txt(+b.dataset.sh)})}catch(_){}}
+ if(b.dataset.cp){const tx=txt(+b.dataset.cp);try{const P=window.Capacitor&&window.Capacitor.Plugins;if(NATIVE&&P&&P.Clipboard)await P.Clipboard.write({string:tx});else await navigator.clipboard.writeText(tx);toast('Nusxalandi ✓')}catch(_){toast('Nusxalab boʻlmadi')}}
+ if(b.dataset.sh){const tx=txt(+b.dataset.sh);try{const P=window.Capacitor&&window.Capacitor.Plugins;if(NATIVE&&P&&P.Share)await P.Share.share({text:tx});else await navigator.share({text:tx})}catch(_){}}
 });
 
 // tez o'tish va sevimli suralar oynasi
@@ -459,12 +490,12 @@ async function doSearch(){
 $('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(doSearch,350)});
 
 // o'rnatish yo'riqnomasi
-{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(!NATIVE){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
  if(!sa){const i=$('inst');i.classList.remove('hide');
   i.innerHTML=ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b class="noT">Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> <span class="noT">Chrome</span> menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.'}}
 
 // avtomatik yangilanish
-if('serviceWorker' in navigator){
+if(!NATIVE&&'serviceWorker' in navigator){
  const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ver){$('ver').textContent='Versiya: '+e.data.ver;$('ver2').textContent='Versiya: '+e.data.ver}});
@@ -474,7 +505,8 @@ if('serviceWorker' in navigator){
 }
 
 applySet();
-fetch('data/meta.json').then(r=>r.json()).then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route)});
+getJSON('data/meta.json').then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route);
+ if(NATIVE){showVer();nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
 }
 </script>
 </body>
