@@ -82,7 +82,7 @@ a{color:var(--gold)}
     <div class="half"><span>🤖 Android</span><b class="and" id="aa">–</b></div>
     <div class="half"><span>💻 Kompyuter</span><b class="pc" id="ac">–</b></div>
    </div>
-   <p class="mut" style="margin:8px 0 0">Oxirgi 7 kun ichida internetga ulangan holda ilovani ochgan telefonlar. 7 kundan beri koʻrinmaganlar sanoqdan chiqariladi.</p>
+   <p class="mut" style="margin:8px 0 0">Oxirgi 15 kun ichida internetga ulangan holda ilovani ochgan telefonlar. 15 kundan beri koʻrinmaganlar sanoqdan chiqariladi.</p>
    <div class="list" id="actL" style="margin-top:8px"></div>
   </div>
 
@@ -190,11 +190,11 @@ async function load(){
   let start,days,monthly=false,name;
   if(P==='all'){start=new Date(2026,11,1);days=Math.round((today-start)/864e5)+1;monthly=days>45;name='boshidan beri'}
   else{days=+P;start=new Date(today);start.setDate(start.getDate()-days+1);name=P==='1'?'bugun':'oxirgi '+P+' kunda'}
-  const [ALL,R,A7,A30]=await Promise.all([hits(BEGIN,now),hits(start,now),uniq(7),uniq(30)]);
-  $('act').textContent=fmt(A7.t);set3('a',A7);
+  const [ALL,R,A15,A30]=await Promise.all([hits(BEGIN,now),hits(start,now),uniq(15),uniq(30)]);
+  $('act').textContent=fmt(A15.t);set3('a',A15);
   const T=sum(ALL,'ornatildi/');$('tot').textContent=fmt(T.t);set3('t',T);
-  const gone=Math.max(0,T.t-A7.t);
-  $('actL').innerHTML=`<div><span>Oxirgi 30 kunda foydalanganlar</span><b>${fmt(A30.t)}</b></div><div><span>Oʻrnatgan, lekin 7 kundan beri koʻrinmaganlar</span><b>${fmt(gone)}</b></div>`;
+  const gone=Math.max(0,T.t-A15.t);
+  $('actL').innerHTML=`<div><span>Oxirgi 30 kunda foydalanganlar</span><b>${fmt(A30.t)}</b></div><div><span>Oʻrnatgan, lekin 15 kundan beri koʻrinmaganlar</span><b>${fmt(gone)}</b></div>`;
   [['bi',T.iphone],['ba',T.android],['bc',T.kompyuter]].forEach(([id,v])=>$(id).style.width=(T.t?v/T.t*100:0)+'%');
   $('tk').textContent=T.t?`iPhone ${Math.round(T.iphone/T.t*100)}% · Android ${Math.round(T.android/T.t*100)}%`+(T.kompyuter?` · Kompyuter ${Math.round(T.kompyuter/T.t*100)}%`:''):'Hali hech kim oʻrnatmagan.';
   const N=sum(R,'ornatildi/');$('nwL').textContent='Yangi oʻrnatishlar — '+name;$('nw').textContent=fmt(N.t);set3('n',N);
