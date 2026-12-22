@@ -4,150 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Fayzul-Furqon — statistika</title>
-<meta name="theme-color" content="#183a6b">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>FF Statistika</title>
+<meta name="theme-color" content="#0f1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FF Statistika">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="../fonts.css">
 <style>
-:root{--bg:#0f1a2e;--card:#16233b;--soft:#1d2d4a;--tx:#eef2f8;--mut:#a8b4c8;--gold:#d9ad55;--ios:#5aa9ff;--and:#5fd38a}
-*{box-sizing:border-box}
+:root{--bg:#0f1a2e;--card:#16233b;--soft:#1d2d4a;--tx:#eef2f8;--mut:#a8b4c8;--gold:#d9ad55;--ios:#5aa9ff;--and:#5fd38a;--pc:#c49bff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "Noto Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-header img{width:44px;height:44px;border-radius:11px}
-h1{font:700 21px "Noto Serif",serif;margin:0;flex:1}
-.ref{border:0;background:var(--soft);color:var(--tx);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}
-.upd{color:var(--mut);font-size:13px;margin:0 0 12px}
+.wrap{max-width:600px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:42px;height:42px;border-radius:10px}
+h1{font:700 20px "Noto Serif",serif;margin:0;flex:1}
+.ref{border:0;background:var(--soft);color:var(--tx);border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.ref.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.upd{color:var(--mut);font-size:13px;margin:6px 0 10px}
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;position:sticky;top:0;z-index:5}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:600 14px "Noto Sans";padding:9px 4px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a1a1a}
 .card{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:12px}
 .lbl{color:var(--mut);font-size:14px}
-.big{font:700 44px/1.1 "Noto Sans",sans-serif;margin:4px 0 10px}
-.row{display:flex;gap:10px}
-.half{flex:1;background:var(--soft);border-radius:14px;padding:12px 14px}
-.half b{display:block;font-size:28px;line-height:1.2}
-.ios{color:var(--ios)}.and{color:var(--and)}
-.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex;margin-top:10px}
+.big{font:700 42px/1.1 "Noto Sans",sans-serif;margin:4px 0 10px}
+.big small{font-size:15px;font-weight:500;color:var(--mut);margin-left:6px}
+.row{display:flex;gap:8px}
+.half{flex:1;background:var(--soft);border-radius:14px;padding:10px 12px;min-width:0}
+.half span{font-size:12px;color:var(--mut);white-space:nowrap}
+.half b{display:block;font-size:24px;line-height:1.25}
+.ios{color:var(--ios)}.and{color:var(--and)}.pc{color:var(--pc)}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;display:flex;margin-top:10px}
 .bar i{display:block;height:100%}
-.chart{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:12px}
-.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
-.chart span.c{color:var(--tx);font-size:12px;margin-bottom:3px}
-.chart span.b{width:100%;border-radius:6px 6px 2px 2px;background:var(--gold);min-height:2px}
-.chart span.d{margin-top:5px}
-.list div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:14px;overflow:hidden}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.col .v{font-size:11px;color:var(--tx);margin-bottom:3px;white-space:nowrap;min-height:14px}
+.stk{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden;min-height:2px;background:var(--soft)}
+.stk i{display:block;width:100%}
+.col .d{font-size:10px;color:var(--mut);margin-top:5px;white-space:nowrap;line-height:1.2;text-align:center}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.list div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
 .list div:first-child{border-top:0}
+.list b{white-space:nowrap}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #33456a;background:#0c1526;color:var(--tx);font:inherit;margin:10px 0}
 .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--gold);color:#1a1a1a;font:600 16px "Noto Sans";padding:13px;cursor:pointer}
 .err{color:#ff9b8a;font-size:14px}
-.hide{display:none}
+.hide{display:none!important}
 .mut{color:var(--mut);font-size:13px}
+.tip{background:#22314f;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
 a{color:var(--gold)}
 </style>
 </head>
 <body>
 <div class="wrap">
- <header><img src="../icons/icon-192.png" alt=""><h1>Ilova statistikasi</h1><button class="ref hide" id="ref">↻ Yangilash</button></header>
+ <header><img src="icon-192.png" alt=""><h1>FF Statistika</h1><button class="ref hide" id="ref" title="Yangilash">↻</button></header>
  <p class="upd" id="upd"></p>
 
  <div id="login" class="card hide">
   <b>Kirish</b>
-  <p class="mut" style="margin:6px 0 0">GoatCounter’dagi <b>“Read statistics”</b> ruxsatli API kalitini kiriting. Kalit faqat shu qurilmada saqlanadi, bir marta kiritasiz.</p>
+  <p class="mut" style="margin:6px 0 0">GoatCounter’dagi <b>“Read statistics”</b> ruxsatli API kalitini kiriting. Kalit faqat shu qurilmada saqlanadi.</p>
   <input id="tok" placeholder="API kalit" autocomplete="off" autocapitalize="off" spellcheck="false">
   <button class="btn" id="save">Kirish</button>
   <p class="err" id="lerr"></p>
  </div>
 
  <div id="dash" class="hide">
+  <div class="tabs" id="tabs">
+   <button data-p="1">Bugun</button><button data-p="7">7 kun</button><button data-p="30">30 kun</button><button data-p="all">Hammasi</button>
+  </div>
+
   <div class="card">
-   <div class="lbl">Jami oʻrnatganlar</div>
+   <div class="lbl">Jami oʻrnatganlar (boshidan beri)</div>
    <div class="big" id="tot">–</div>
    <div class="row">
-    <div class="half"><span class="lbl">📱 iPhone</span><b class="ios" id="ti">–</b></div>
-    <div class="half"><span class="lbl">🤖 Android</span><b class="and" id="ta">–</b></div>
+    <div class="half"><span>📱 iPhone</span><b class="ios" id="ti">–</b></div>
+    <div class="half"><span>🤖 Android</span><b class="and" id="ta">–</b></div>
+    <div class="half"><span>💻 Kompyuter</span><b class="pc" id="tc">–</b></div>
    </div>
-   <div class="bar"><i id="bi" style="background:var(--ios)"></i><i id="ba" style="background:var(--and)"></i></div>
+   <div class="bar"><i id="bi" style="background:var(--ios)"></i><i id="ba" style="background:var(--and)"></i><i id="bc" style="background:var(--pc)"></i></div>
    <p class="mut" id="tk" style="margin:8px 0 0"></p>
   </div>
 
   <div class="card">
-   <div class="lbl">Bugun ilovani ochganlar</div>
+   <div class="lbl" id="nwL">Yangi oʻrnatishlar</div>
+   <div class="big" id="nw">–</div>
+   <div class="row">
+    <div class="half"><span>📱 iPhone</span><b class="ios" id="ni">–</b></div>
+    <div class="half"><span>🤖 Android</span><b class="and" id="na">–</b></div>
+    <div class="half"><span>💻 Kompyuter</span><b class="pc" id="nc">–</b></div>
+   </div>
+   <div class="chart" id="chN"></div>
+  </div>
+
+  <div class="card">
+   <div class="lbl" id="fL">Ilovani ochganlar</div>
    <div class="big" id="fb">–</div>
    <div class="row">
-    <div class="half"><span class="lbl">📱 iPhone</span><b class="ios" id="fi">–</b></div>
-    <div class="half"><span class="lbl">🤖 Android</span><b class="and" id="fa">–</b></div>
+    <div class="half"><span>📱 iPhone</span><b class="ios" id="fi">–</b></div>
+    <div class="half"><span>🤖 Android</span><b class="and" id="fa">–</b></div>
+    <div class="half"><span>💻 Kompyuter</span><b class="pc" id="fc">–</b></div>
    </div>
+   <div class="chart" id="chF"></div>
+   <div class="legend"><span><i style="background:var(--ios)"></i>iPhone</span><span><i style="background:var(--and)"></i>Android</span><span><i style="background:var(--pc)"></i>Kompyuter</span></div>
+   <p class="mut" id="fN" style="margin:8px 0 0"></p>
   </div>
 
   <div class="card">
-   <div class="lbl">Oxirgi 7 kunda har kuni ilovani ochganlar</div>
-   <div class="chart" id="ch"></div>
-  </div>
-
-  <div class="card">
-   <div class="lbl">Yangi oʻrnatishlar</div>
-   <div class="list" id="nw" style="margin-top:6px"></div>
-  </div>
-
-  <div class="card">
-   <div class="lbl">Boshqa</div>
+   <div class="lbl" id="oL">Boshqa koʻrsatkichlar</div>
    <div class="list" id="oth" style="margin-top:6px"></div>
   </div>
 
-  <p class="mut" style="margin-top:16px">Sonlar har daqiqada oʻzi yangilanadi. Foydalanuvchi internetga ulanganda maʼlumot keladi. <a href="#" id="out">Chiqish</a></p>
+  <div id="inst" class="tip hide"></div>
+
+  <p class="mut" style="margin-top:16px">Sonlar har daqiqada oʻzi yangilanadi. Maʼlumot foydalanuvchi internetga ulanganda keladi. Bir telefon “oʻrnatganlar” qatorida faqat bir marta, “ochganlar” qatorida esa kuniga bir marta sanaladi. <a href="#" id="out">Chiqish</a></p>
  </div>
 </div>
 <script>
 const API='https://fayzulfurqon.goatcounter.com/api/v0/';
+const BEGIN=new Date('2026-12-01T00:00:00Z');
 const $=id=>document.getElementById(id);
 const G=k=>{try{return localStorage.getItem(k)}catch(_){return null}},S=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
-const OYLAR=['yan','fev','mar','apr','may','iyun','iyul','avg','sen','okt','noy','dek'];
+const OY=['yan','fev','mar','apr','may','iyun','iyul','avg','sen','okt','noy','dek'];
 const KUN=['Yak','Du','Se','Ch','Pa','Ju','Sh'];
+const Z=()=>({iphone:0,android:0,kompyuter:0});
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-function iso(d){return d.toISOString().replace(/\.\d+Z$/,'Z')}
-async function get(path,params){
- const u=new URL(API+path);for(const k in params){const v=params[k];if(Array.isArray(v))v.forEach(x=>u.searchParams.append(k,x));else u.searchParams.set(k,v)}
+const iso=d=>d.toISOString().replace(/\.\d+Z$/,'Z');
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let P=G('ff-st-p')||'7',busy=false;
+
+async function hits(start,end){
+ const u=new URL(API+'stats/hits');u.searchParams.set('start',iso(start));u.searchParams.set('end',iso(end));u.searchParams.set('limit',100);u.searchParams.set('group','day');
  const r=await fetch(u,{headers:{'Authorization':'Bearer '+G('gc-token'),'Content-Type':'application/json'}});
  if(r.status===401||r.status===403)throw new Error('kalit');
  if(!r.ok)throw new Error('HTTP '+r.status);
- return r.json()}
-async function allHits(start,end){let out=[];
- const j=await get('stats/hits',{start:iso(start),end:iso(end),limit:100,group:'day'});out=j.hits||[];return out}
-function sumBy(hits,pre){const r={iphone:0,android:0,kompyuter:0};
- for(const h of hits){const p=(h.path||'').replace(/^\//,'');if(p.indexOf(pre)!==0)continue;const os=p.slice(pre.length);if(os in r)r[os]+=h.count||0}return r}
-function dayMap(hits,pre){const m={};
- for(const h of hits){const p=(h.path||'').replace(/^\//,'');if(p.indexOf(pre)!==0)continue;for(const s of h.stats||[]){m[s.day]=(m[s.day]||0)+(s.daily||0)}}return m}
-function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ return (await r.json()).hits||[]}
+const norm=p=>(p||'').replace(/^\//,'');
+function sum(H,pre){const r=Z();for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);if(o in r)r[o]+=h.count||0}r.t=r.iphone+r.android+r.kompyuter;return r}
+function daily(H,pre){const m={};for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);for(const s of h.stats||[]){m[s.day]=m[s.day]||Z();if(o in m[s.day])m[s.day][o]+=s.daily||0}}return m}
+function hourly(H,pre,day){const b=[];for(let h=0;h<24;h+=3)b.push({label:String(h).padStart(2,'0')+':00',v:Z()});
+ for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);if(!(o in b[0].v))continue;
+  for(const s of h.stats||[]){if(s.day!==day)continue;(s.hourly||[]).forEach((c,i)=>{b[Math.floor(i/3)].v[o]+=c})}}return b}
+function chart(el,bk){
+ const tot=b=>b.v.iphone+b.v.android+b.v.kompyuter;const mx=Math.max(1,...bk.map(tot));
+ const few=bk.length<=10,step=Math.ceil(bk.length/7);
+ el.innerHTML=bk.map((b,i)=>{const t=tot(b);const lab=few||i%step===0||i===bk.length-1;
+  return `<div class="col"><span class="v">${few?t:''}</span><span class="stk" style="height:${t/mx*100}%">${t?`<i style="background:var(--ios);height:${b.v.iphone/t*100}%"></i><i style="background:var(--and);height:${b.v.android/t*100}%"></i><i style="background:var(--pc);height:${b.v.kompyuter/t*100}%"></i>`:''}</span><span class="d">${lab?b.label:'&nbsp;'}</span></div>`}).join('')}
+function buckets(map,start,days,monthly){
+ const out=[];
+ if(monthly){const mm={};for(const k in map){const m=k.slice(0,7);mm[m]=mm[m]||Z();for(const o in mm[m])mm[m][o]+=map[k][o]}
+  const e=new Date();for(let d=new Date(start.getFullYear(),start.getMonth(),1);d<=e;d=new Date(d.getFullYear(),d.getMonth()+1,1))out.push({label:OY[d.getMonth()]+'<br>'+d.getFullYear(),v:mm[dkey(d).slice(0,7)]||Z()});return out}
+ for(let i=0;i<days;i++){const d=new Date(start);d.setDate(d.getDate()+i);out.push({label:days<=7?KUN[d.getDay()]+'<br>'+d.getDate():d.getDate()+'<br>'+OY[d.getMonth()],v:map[dkey(d)]||Z()})}
+ return out}
+function set3(p,v){$(p+'i').textContent=fmt(v.iphone);$(p+'a').textContent=fmt(v.android);$(p+'c').textContent=fmt(v.kompyuter)}
 async function load(){
- $('upd').textContent='Yuklanmoqda…';
+ if(busy)return;busy=true;$('ref').classList.add('spin');
  try{
-  const now=new Date();
-  const begin=new Date('2026-12-01T00:00:00Z');
-  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const wk=new Date(today);wk.setDate(wk.getDate()-6);
-  const [all,week,day]=await Promise.all([allHits(begin,now),allHits(wk,now),allHits(today,now)]);
-  const T=sumBy(all,'ornatildi/'),tot=T.iphone+T.android+T.kompyuter;
-  $('tot').textContent=fmt(tot);$('ti').textContent=fmt(T.iphone);$('ta').textContent=fmt(T.android);
-  const pi=tot?T.iphone/tot*100:0,pa=tot?T.android/tot*100:0;$('bi').style.width=pi+'%';$('ba').style.width=pa+'%';
-  $('tk').textContent=tot?`iPhone ${Math.round(pi)}% · Android ${Math.round(pa)}%`+(T.kompyuter?` · kompyuter ${T.kompyuter}`:''):'Hali hech kim oʻrnatmagan.';
-  const F=sumBy(day,'faol/');$('fb').textContent=fmt(F.iphone+F.android+F.kompyuter);$('fi').textContent=fmt(F.iphone);$('fa').textContent=fmt(F.android);
-  // 7 kunlik grafik
-  const fm=dayMap(week,'faol/');const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push(d)}
-  const mx=Math.max(1,...days.map(d=>fm[dkey(d)]||0));
-  $('ch').innerHTML=days.map(d=>{const v=fm[dkey(d)]||0;return `<div><span class="c">${v}</span><span class="b" style="height:${v/mx*100}%"></span><span class="d">${KUN[d.getDay()]}<br>${d.getDate()}</span></div>`}).join('');
-  // yangi o'rnatishlar
-  const N=sumBy(day,'ornatildi/'),NW=sumBy(week,'ornatildi/');
-  $('nw').innerHTML=`<div><span>Bugun</span><b>${N.iphone+N.android+N.kompyuter} <span class="mut">(iPhone ${N.iphone}, Android ${N.android})</span></b></div><div><span>Oxirgi 7 kun</span><b>${NW.iphone+NW.android+NW.kompyuter} <span class="mut">(iPhone ${NW.iphone}, Android ${NW.android})</span></b></div>`;
-  const O=sumBy(all,'ornatish-sahifasi/'),B=sumBy(week,'brauzerda/');
-  $('oth').innerHTML=`<div><span>Oʻrnatish havolasini ochganlar (jami)</span><b>${fmt(O.iphone+O.android+O.kompyuter)}</b></div><div><span>Oʻrnatmay, brauzerda oʻqiganlar (7 kun)</span><b>${fmt(B.iphone+B.android+B.kompyuter)}</b></div>`;
-  $('upd').textContent='Yangilandi: '+now.getDate()+'-'+OYLAR[now.getMonth()]+', '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  $('dash').classList.remove('hide');$('login').classList.add('hide');$('ref').classList.remove('hide');
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let start,days,monthly=false,name;
+  if(P==='all'){start=new Date(2026,11,1);days=Math.round((today-start)/864e5)+1;monthly=days>45;name='boshidan beri'}
+  else{days=+P;start=new Date(today);start.setDate(start.getDate()-days+1);name=P==='1'?'bugun':'oxirgi '+P+' kunda'}
+  const [ALL,R]=await Promise.all([hits(BEGIN,now),hits(start,now)]);
+  const T=sum(ALL,'ornatildi/');$('tot').textContent=fmt(T.t);set3('t',T);
+  [['bi',T.iphone],['ba',T.android],['bc',T.kompyuter]].forEach(([id,v])=>$(id).style.width=(T.t?v/T.t*100:0)+'%');
+  $('tk').textContent=T.t?`iPhone ${Math.round(T.iphone/T.t*100)}% · Android ${Math.round(T.android/T.t*100)}%`+(T.kompyuter?` · Kompyuter ${Math.round(T.kompyuter/T.t*100)}%`:''):'Hali hech kim oʻrnatmagan.';
+  const N=sum(R,'ornatildi/');$('nwL').textContent='Yangi oʻrnatishlar — '+name;$('nw').textContent=fmt(N.t);set3('n',N);
+  const F=sum(R,'faol/');
+  $('fL').textContent='Ilovani ochganlar — '+name;
+  if(P==='1'){$('fb').textContent=fmt(F.t);$('fN').textContent='Bugun ilovani kamida bir marta ochgan telefonlar soni. Grafik — soatlar boʻyicha.'}
+  else{const avg=Math.round(F.t/days*10)/10;$('fb').innerHTML=fmt(F.t)+`<small>kuniga oʻrtacha ${String(avg).replace('.',',')}</small>`;$('fN').textContent='Har kuni ilovani ochgan telefonlar yigʻindisi: bitta telefon har kuni alohida sanaladi.'}
+  set3('f',F);
+  if(P==='1'){const d=dkey(today);chart($('chN'),hourly(R,'ornatildi/',d));chart($('chF'),hourly(R,'faol/',d))}
+  else{chart($('chN'),buckets(daily(R,'ornatildi/'),start,days,monthly));chart($('chF'),buckets(daily(R,'faol/'),start,days,monthly))}
+  const O=sum(R,'ornatish-sahifasi/'),B=sum(R,'brauzerda/');
+  $('oL').textContent='Boshqa koʻrsatkichlar — '+name;
+  $('oth').innerHTML=`<div><span>Oʻrnatish havolasini ochganlar</span><b>${fmt(O.t)} <span class="mut">(📱${O.iphone} 🤖${O.android} 💻${O.kompyuter})</span></b></div>
+   <div><span>Havolani ochib, oʻrnatganlar ulushi</span><b>${O.t?Math.min(100,Math.round(N.t/O.t*100))+'%':'–'}</b></div>
+   <div><span>Oʻrnatmay, brauzerda oʻqiganlar</span><b>${fmt(B.t)} <span class="mut">(📱${B.iphone} 🤖${B.android} 💻${B.kompyuter})</span></b></div>`;
+  $('upd').textContent='Yangilandi: '+now.getDate()+'-'+OY[now.getMonth()]+', '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  $('dash').classList.remove('hide');$('login').classList.add('hide');$('ref').classList.remove('hide');instTip();
  }catch(e){
   if(e.message==='kalit'){S('gc-token',null);show('Kalit notoʻgʻri yoki ruxsati yetarli emas.')}
   else $('upd').textContent='Maʼlumot olib boʻlmadi ('+e.message+'). Internetni tekshiring.';
- }}
+ }finally{busy=false;$('ref').classList.remove('spin')}}
 function show(err){$('login').classList.remove('hide');$('dash').classList.add('hide');$('ref').classList.add('hide');$('upd').textContent='';$('lerr').textContent=err||''}
+function instTip(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;const t=$('inst');if(sa){t.classList.add('hide');return}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mac=/Macintosh/.test(ua)&&!ios;
+ t.innerHTML='<b>📲 Ilova qilib oʻrnating</b><br>'+(ios?'Safari’da: <b>≡</b> (yoki ⬆) → <b>«Поделиться»</b> → <b>«Показать больше»</b> → <b>«Добавить на экран «Домой»»</b> → <b>«Добавить»</b>.':mac?'Safari’da: <b>Файл → Добавить в Dock</b>. Shunda Dock’da alohida ilova boʻlib turadi.':'Chrome’da: <b>⋮</b> → <b>«Установить приложение»</b>.')+'<br><span class="mut">Oʻrnatilgan ilovada kalitni yana bir marta kiritasiz.</span>';
+ t.classList.remove('hide')}
+document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.p===P);b.onclick=()=>{P=b.dataset.p;S('ff-st-p',P);document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));load()}});
 $('save').onclick=()=>{const t=$('tok').value.trim();if(!t)return;S('gc-token',t);load()};
+$('tok').onkeydown=e=>{if(e.key==='Enter')$('save').click()};
 $('ref').onclick=load;
 $('out').onclick=e=>{e.preventDefault();S('gc-token',null);show()};
-if(G('gc-token')){load()}else show();
+if(G('gc-token'))load();else show();
 setInterval(()=>{if(G('gc-token')&&!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G('gc-token'))load()});
 </script>
