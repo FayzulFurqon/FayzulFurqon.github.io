@@ -492,7 +492,7 @@ $('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(doSearch,350
 // o'rnatish yo'riqnomasi
 if(!NATIVE){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
  if(!sa){const i=$('inst');i.classList.remove('hide');
-  i.innerHTML=ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b class="noT">Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> <span class="noT">Chrome</span> menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.'}}
+  i.innerHTML=(ios?'<b>Ilovani telefonga oʻrnatish:</b> sahifani <b class="noT">Safari</b>da oching, <b>Ulashish ⬆</b> tugmasini bosing va <b>«На экран «Домой»»</b> ni tanlang.':'<b>Ilovani telefonga oʻrnatish:</b> <span class="noT">Chrome</span> menyusidan (⋮) <b>«Установить приложение»</b> ni tanlang.')+' <a href="ornatish/" style="color:var(--gold);white-space:nowrap">Batafsil →</a>'}}
 
 // avtomatik yangilanish
 if(!NATIVE&&'serviceWorker' in navigator){

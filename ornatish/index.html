@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fayzul-Furqon ilovasini o'rnatish</title>
+<meta name="description" content="«Анворул-Қуръон: Файзул-Фурқон» — Қуръони карим маъноларининг изоҳли таржимаси. Ilovani telefonga o'rnatish.">
+<meta property="og:title" content="«Файзул-Фурқон» иловасини ўрнатиш">
+<meta property="og:description" content="Қуръони карим маъноларининг изоҳли таржимаси. Таржимон: Мирзо Аҳмад Хушназар Термизий">
+<meta property="og:image" content="https://fayzulfurqon.github.io/icons/icon-512.png">
+<meta name="theme-color" content="#183a6b">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--bg:#0f1a2e;--card:#16233b;--soft:#1d2d4a;--tx:#eef2f8;--mut:#a8b4c8;--gold:#d9ad55;--blue:#183a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:flex-end}
+.sw{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.sw button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.sw button.on{background:var(--gold);color:#1a1a1a;font-weight:600}
+.hero{text-align:center;margin:14px 0 22px}
+.hero img{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+h1{font-family:"Noto Serif",serif;font-size:24px;line-height:1.25;margin:14px 0 6px}
+.sub{color:var(--mut);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
+.big{display:block;width:100%;border:0;border-radius:14px;background:var(--gold);color:#1a1a1a;font:600 18px "Noto Sans",sans-serif;padding:15px;text-align:center;text-decoration:none;cursor:pointer}
+.big.alt{background:var(--soft);color:var(--tx);font-weight:500;font-size:16px;margin-top:10px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+ol li:first-child{border-top:0}
+ol li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ic{display:inline-flex;vertical-align:middle;background:#fff;color:#0a64d6;border-radius:7px;padding:2px 5px;margin:0 2px}
+.ic svg{width:18px;height:18px}
+b.k{color:var(--gold);font-weight:600}
+.warn{background:#3a2a10;border:1px solid #6b4d16;color:#ffd99a;border-radius:14px;padding:14px;font-size:15px}
+.mut{color:var(--mut);font-size:14px}
+.qr{display:block;width:190px;height:190px;margin:12px auto;background:#fff;border-radius:12px;padding:6px}
+.hide{display:none!important}
+.ok{color:#8ee0a1;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="sw"><button data-s="c">Кирилл</button><button data-s="l">Lotin</button></div></div>
+ <div class="hero">
+  <img src="../icons/icon-512.png" alt="">
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+ </div>
+
+ <!-- iPhone, Telegram va boshqa ilova ichidagi brauzer -->
+ <div id="inapp" class="card hide">
+  <div class="warn" data-t="inapp"></div>
+  <button class="big alt" id="copy" data-t="copy" style="margin-top:12px"></button>
+ </div>
+
+ <!-- iPhone / iPad -->
+ <div id="ios" class="card hide">
+  <p class="mut" id="tip" data-t="i0" style="margin:0 0 8px"></p>
+  <ol>
+   <li><span data-t="i1"></span></li>
+   <li><span data-t="i2"></span></li>
+   <li><span data-t="i3"></span></li>
+   <li><span data-t="i4"></span></li>
+  </ol>
+ </div>
+
+ <!-- Android -->
+ <div id="and" class="card hide">
+  <button class="big hide" id="inst" data-t="install"></button>
+  <div id="andman">
+   <ol>
+    <li><span data-t="a1"></span></li>
+    <li><span data-t="a2"></span></li>
+    <li><span data-t="a3"></span></li>
+   </ol>
+  </div>
+  <p id="done" class="ok hide" data-t="done"></p>
+ </div>
+
+ <!-- Kompyuter -->
+ <div id="pc" class="card hide" style="text-align:center">
+  <p data-t="pc" style="margin:0"></p>
+  <img class="qr" src="qr.svg" alt="QR">
+ </div>
+
+ <a class="big alt" href="../" data-t="open"></a>
+ <p class="mut" style="text-align:center;margin-top:18px" data-t="note"></p>
+</div>
+
+<script>
+const SH='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+const DOTS='<span class="ic" style="font-weight:700;letter-spacing:1px">•••</span>';
+const PLUS='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
+const T={
+c:{title:'«Анворул‑Қуръон: Файзул‑Фурқон»',sub:'Қуръони карим маъноларининг изоҳли таржимаси',
+ inapp:'Бу саҳифа Telegram (ёки бошқа илова) ичида очилди. Ўрнатиш учун уни <b>Safari</b>да очинг: пастдаги ёки юқоридаги '+DOTS+' / <b>⋮</b> тугмасини босиб, <b>«Открыть в Safari»</b> (<b>«Открыть в браузере»</b>) ни танланг.',
+ copy:'Ҳаволадан нусха олиш',copied:'Нусха олинди ✓ Энди Safari’ни очиб, манзил қаторига қўйинг.',
+ i0:'Саҳифа Telegram ичида очилган бўлса, аввал пастки ўнг бурчакдаги <b>Safari</b> (компас) белгисини босинг.',
+ i1:'Пастдаги '+SH+' <b class="k">«Поделиться»</b> тугмасини босинг. Кўринмаса, аввал '+DOTS+' тугмасини босинг.',
+ i2:'Рўйхатни пастга суриб, '+PLUS+' <b class="k">«На экран «Домой»»</b> ни танланг.',
+ i3:'Юқори ўнг бурчакдаги <b class="k">«Добавить»</b> ни босинг.',
+ i4:'Тайёр! Илова белгиси экранда пайдо бўлади — уни оддий илова каби очаверинг.',
+ install:'📲  Иловани ўрнатиш',
+ a1:'Chrome’нинг юқори ўнг бурчагидаги <b class="k">⋮</b> тугмасини босинг.',
+ a2:'<b class="k">«Установить приложение»</b> ёки <b class="k">«Добавить на главный экран»</b> ни танланг.',
+ a3:'<b class="k">«Установить»</b> ни босинг — илова белгиси экранда пайдо бўлади.',
+ done:'Илова ўрнатилди ✓ Уни телефон экранидан очинг.',
+ pc:'Телефон камерасини шу QR-кодга тутинг ва очилган саҳифадаги кўрсатмага амал қилинг:',
+ open:'Иловани браузерда очиш',
+ note:'Илова бепул, интернетсиз ҳам ишлайди ва янгиланишлар ўзи келади.'},
+l:{title:'«Anvorul‑Qurʼon: Fayzul‑Furqon»',sub:'Qurʼoni karim maʼnolarining izohli tarjimasi',
+ inapp:'Bu sahifa Telegram (yoki boshqa ilova) ichida ochildi. Oʻrnatish uchun uni <b>Safari</b>da oching: pastdagi yoki yuqoridagi '+DOTS+' / <b>⋮</b> tugmasini bosib, <b>«Открыть в Safari»</b> (<b>«Открыть в браузере»</b>) ni tanlang.',
+ copy:'Havoladan nusxa olish',copied:'Nusxa olindi ✓ Endi Safari’ni ochib, manzil qatoriga qoʻying.',
+ i0:'Sahifa Telegram ichida ochilgan boʻlsa, avval pastki oʻng burchakdagi <b>Safari</b> (kompas) belgisini bosing.',
+ i1:'Pastdagi '+SH+' <b class="k">«Поделиться»</b> tugmasini bosing. Koʻrinmasa, avval '+DOTS+' tugmasini bosing.',
+ i2:'Roʻyxatni pastga surib, '+PLUS+' <b class="k">«На экран «Домой»»</b> ni tanlang.',
+ i3:'Yuqori oʻng burchakdagi <b class="k">«Добавить»</b> ni bosing.',
+ i4:'Tayyor! Ilova belgisi ekranda paydo boʻladi — uni oddiy ilova kabi ochavering.',
+ install:'📲  Ilovani oʻrnatish',
+ a1:'Chrome’ning yuqori oʻng burchagidagi <b class="k">⋮</b> tugmasini bosing.',
+ a2:'<b class="k">«Установить приложение»</b> yoki <b class="k">«Добавить на главный экран»</b> ni tanlang.',
+ a3:'<b class="k">«Установить»</b> ni bosing — ilova belgisi ekranda paydo boʻladi.',
+ done:'Ilova oʻrnatildi ✓ Uni telefon ekranidan oching.',
+ pc:'Telefon kamerasini shu QR-kodga tuting va ochilgan sahifadagi koʻrsatmaga amal qiling:',
+ open:'Ilovani brauzerda ochish',
+ note:'Ilova bepul, internetsiz ham ishlaydi va yangilanishlar oʻzi keladi.'}};
+let S='c';try{S=localStorage.getItem('ff-inst-s')||((JSON.parse(localStorage.getItem('ff-set')||'{}').script||'cyr')==='cyr'?'c':'l')}catch(_){}
+function L(s){S=s;try{localStorage.setItem('ff-inst-s',s)}catch(_){}
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[s][e.dataset.t]);
+ document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>L(b.dataset.s));
+L(S);
+
+const ua=navigator.userAgent,$=id=>document.getElementById(id);
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const andr=/Android/i.test(ua);
+const inapp=/Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|GSA\//i.test(ua)||(ios&&!/Safari/i.test(ua))||(ios&&/CriOS|FxiOS|EdgiOS|YaBrowser/i.test(ua));
+const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(sa){location.replace('../')}
+else if(ios){ if(inapp){$('inapp').classList.remove('hide');$('tip').classList.add('hide')} $('ios').classList.remove('hide') }
+else if(andr){ if(inapp)$('inapp').classList.remove('hide'); $('and').classList.remove('hide') }
+else $('pc').classList.remove('hide');
+
+$('copy').onclick=async()=>{const u='https://fayzulfurqon.github.io/ornatish/';
+ try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ $('copy').innerHTML=T[S].copied};
+
+// Android: bir bosishda o'rnatish
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.remove('hide');$('andman').classList.add('hide')});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice;dp=null;
+ if(r.outcome==='accepted'){$('inst').classList.add('hide');$('done').classList.remove('hide')}else{$('andman').classList.remove('hide')}};
+addEventListener('appinstalled',()=>{$('inst').classList.add('hide');$('andman').classList.add('hide');$('done').classList.remove('hide')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{});
+</script>
+</body>
+</html>
