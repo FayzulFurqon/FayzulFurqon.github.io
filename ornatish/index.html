@@ -55,12 +55,13 @@ b.k{color:var(--gold);font-weight:600}
  <!-- iPhone, Telegram va boshqa ilova ichidagi brauzer -->
  <div id="inapp" class="card hide">
   <div class="warn" data-t="inapp"></div>
+  <a class="big" id="saf" href="x-safari-https://fayzulfurqon.github.io/ornatish/" data-t="safari" style="margin-top:12px"></a>
   <button class="big alt" id="copy" data-t="copy" style="margin-top:12px"></button>
  </div>
 
  <!-- iPhone / iPad -->
  <div id="ios" class="card hide">
-  <p class="mut" id="tip" data-t="i0" style="margin:0 0 8px"></p>
+  <p class="mut" id="tip" style="margin:0 0 8px"><span data-t="i0"></span> <a href="x-safari-https://fayzulfurqon.github.io/ornatish/" style="color:var(--gold)" data-t="safari2"></a></p>
   <ol>
    <li><span data-t="i1"></span></li>
    <li><span data-t="i2"></span></li>
@@ -98,9 +99,9 @@ const DOTS='<span class="ic" style="font-weight:700;letter-spacing:1px">••�
 const PLUS='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
 const T={
 c:{title:'«Анворул‑Қуръон: Файзул‑Фурқон»',sub:'Қуръони карим маъноларининг изоҳли таржимаси',
- inapp:'Бу саҳифа Telegram (ёки бошқа илова) ичида очилди. Ўрнатиш учун уни <b>Safari</b>да очинг: пастдаги ёки юқоридаги '+DOTS+' / <b>⋮</b> тугмасини босиб, <b>«Открыть в Safari»</b> (<b>«Открыть в браузере»</b>) ни танланг.',
+ inapp:'Бу саҳифа Telegram ичида очилди. Ўрнатиш учун аввал уни <b>Safari</b>да очинг — пастдаги тугмани босинг:',
  copy:'Ҳаволадан нусха олиш',copied:'Нусха олинди ✓ Энди Safari’ни очиб, манзил қаторига қўйинг.',
- i0:'Саҳифа Telegram ичида очилган бўлса, аввал пастки ўнг бурчакдаги <b>Safari</b> (компас) белгисини босинг.',
+ i0:'Саҳифа Telegram ичида очилган бўлса:',safari:'🧭  Safari’да очиш',chrome:'🌐  Chrome’да очиш',inapp2:'Бу саҳифа Telegram ичида очилди. Ўрнатиш учун аввал уни <b>Chrome</b>да очинг — пастдаги тугмани босинг:',safari2:'Safari’да очиш →',
  i1:'Пастдаги '+SH+' <b class="k">«Поделиться»</b> тугмасини босинг. Кўринмаса, аввал '+DOTS+' тугмасини босинг.',
  i2:'Рўйхатни пастга суриб, '+PLUS+' <b class="k">«На экран «Домой»»</b> ни танланг.',
  i3:'Юқори ўнг бурчакдаги <b class="k">«Добавить»</b> ни босинг.',
@@ -114,9 +115,9 @@ c:{title:'«Анворул‑Қуръон: Файзул‑Фурқон»',sub:'�
  open:'Иловани браузерда очиш',
  note:'Илова бепул, интернетсиз ҳам ишлайди ва янгиланишлар ўзи келади.'},
 l:{title:'«Anvorul‑Qurʼon: Fayzul‑Furqon»',sub:'Qurʼoni karim maʼnolarining izohli tarjimasi',
- inapp:'Bu sahifa Telegram (yoki boshqa ilova) ichida ochildi. Oʻrnatish uchun uni <b>Safari</b>da oching: pastdagi yoki yuqoridagi '+DOTS+' / <b>⋮</b> tugmasini bosib, <b>«Открыть в Safari»</b> (<b>«Открыть в браузере»</b>) ni tanlang.',
+ inapp:'Bu sahifa Telegram ichida ochildi. Oʻrnatish uchun avval uni <b>Safari</b>da oching — pastdagi tugmani bosing:',
  copy:'Havoladan nusxa olish',copied:'Nusxa olindi ✓ Endi Safari’ni ochib, manzil qatoriga qoʻying.',
- i0:'Sahifa Telegram ichida ochilgan boʻlsa, avval pastki oʻng burchakdagi <b>Safari</b> (kompas) belgisini bosing.',
+ i0:'Sahifa Telegram ichida ochilgan boʻlsa:',safari:'🧭  Safari’da ochish',chrome:'🌐  Chrome’da ochish',inapp2:'Bu sahifa Telegram ichida ochildi. Oʻrnatish uchun avval uni <b>Chrome</b>da oching — pastdagi tugmani bosing:',safari2:'Safari’da ochish →',
  i1:'Pastdagi '+SH+' <b class="k">«Поделиться»</b> tugmasini bosing. Koʻrinmasa, avval '+DOTS+' tugmasini bosing.',
  i2:'Roʻyxatni pastga surib, '+PLUS+' <b class="k">«На экран «Домой»»</b> ni tanlang.',
  i3:'Yuqori oʻng burchakdagi <b class="k">«Добавить»</b> ni bosing.',
@@ -139,11 +140,11 @@ L(S);
 const ua=navigator.userAgent,$=id=>document.getElementById(id);
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const andr=/Android/i.test(ua);
-const inapp=/Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|GSA\//i.test(ua)||(ios&&!/Safari/i.test(ua))||(ios&&/CriOS|FxiOS|EdgiOS|YaBrowser/i.test(ua));
+const inapp=!!window.TelegramWebviewProxy||/Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|GSA\//i.test(ua)||(ios&&!/Safari/i.test(ua))||(ios&&/CriOS|FxiOS|EdgiOS|YaBrowser/i.test(ua));
 const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 if(sa){location.replace('../')}
 else if(ios){ if(inapp){$('inapp').classList.remove('hide');$('tip').classList.add('hide')} $('ios').classList.remove('hide') }
-else if(andr){ if(inapp)$('inapp').classList.remove('hide'); $('and').classList.remove('hide') }
+else if(andr){ if(inapp){const w=document.querySelector('#inapp .warn'),f=$('saf');w.dataset.t='inapp2';f.dataset.t='chrome';f.href='intent://fayzulfurqon.github.io/ornatish/#Intent;scheme=https;package=com.android.chrome;end';L(S);$('inapp').classList.remove('hide')} $('and').classList.remove('hide') }
 else $('pc').classList.remove('hide');
 
 $('copy').onclick=async()=>{const u='https://fayzulfurqon.github.io/ornatish/';
