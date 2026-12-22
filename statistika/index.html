@@ -149,14 +149,23 @@ const iso=d=>d.toISOString().replace(/\.\d+Z$/,'Z');
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let P=G('ff-st-p')||'7',busy=false;
 
-async function hits(start,end){
- const u=new URL(API+'stats/hits');u.searchParams.set('start',iso(start));u.searchParams.set('end',iso(end));u.searchParams.set('limit',100);u.searchParams.set('group','day');
- const r=await fetch(u,{headers:{'Authorization':'Bearer '+G('gc-token'),'Content-Type':'application/json'}});
- if(r.status===401||r.status===403)throw new Error('kalit');
- if(!r.ok)throw new Error('HTTP '+r.status);
- return (await r.json()).hits||[]}
+let CACHE=null,CACHE_T=0,WAIT=0;
+async function fetchAll(){ // bitta soʻrov ketma-ketligi: boshidan bugungacha, kunlik
+ if(CACHE&&Date.now()-CACHE_T<55000)return CACHE;
+ if(Date.now()<WAIT)throw new Error('kut');
+ const now=new Date();let out=[],ex=[],guard=0;
+ while(guard++<80){const u=new URL(API+'stats/hits');u.searchParams.set('start',iso(BEGIN));u.searchParams.set('end',iso(now));u.searchParams.set('limit',100);u.searchParams.set('group','day');
+  ex.forEach(id=>u.searchParams.append('exclude_paths',id));
+  let r;for(let t=0;t<3;t++){r=await fetch(u,{headers:{'Authorization':'Bearer '+G('gc-token'),'Content-Type':'application/json'}});if(r.status!==429)break;await new Promise(z=>setTimeout(z,2500*(t+1)))}
+  if(r.status===401||r.status===403)throw new Error('kalit');
+  if(r.status===429){WAIT=Date.now()+60000;throw new Error('kut')}
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();const H=j.hits||[];out=out.concat(H);H.forEach(h=>ex.push(h.path_id));
+  if(!j.more||!H.length)break;await new Promise(z=>setTimeout(z,400))}
+ CACHE=out;CACHE_T=Date.now();return out}
 const norm=p=>(p||'').replace(/^\//,'');
-function sum(H,pre){const r=Z();for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);if(o in r)r[o]+=h.count||0}r.t=r.iphone+r.android+r.kompyuter;return r}
+function sum(H,pre,a,b){const r=Z();for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);if(!(o in r))continue;
+ if(!a){r[o]+=h.count||0;continue}for(const s of h.stats||[])if(s.day>=a&&s.day<=b)r[o]+=s.daily||0}r.t=r.iphone+r.android+r.kompyuter;return r}
 function daily(H,pre){const m={};for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);for(const s of h.stats||[]){m[s.day]=m[s.day]||Z();if(o in m[s.day])m[s.day][o]+=s.daily||0}}return m}
 function hourly(H,pre,day){const b=[];for(let h=0;h<24;h+=3)b.push({label:String(h).padStart(2,'0')+':00',v:Z()});
  for(const h of H){const p=norm(h.path);if(p.indexOf(pre))continue;const o=p.slice(pre.length);if(!(o in b[0].v))continue;
@@ -172,15 +181,9 @@ function buckets(map,start,days,monthly){
   const e=new Date();for(let d=new Date(start.getFullYear(),start.getMonth(),1);d<=e;d=new Date(d.getFullYear(),d.getMonth()+1,1))out.push({label:OY[d.getMonth()]+'<br>'+d.getFullYear(),v:mm[dkey(d).slice(0,7)]||Z()});return out}
  for(let i=0;i<days;i++){const d=new Date(start);d.setDate(d.getDate()+i);out.push({label:days<=7?KUN[d.getDay()]+'<br>'+d.getDate():d.getDate()+'<br>'+OY[d.getMonth()],v:map[dkey(d)]||Z()})}
  return out}
-async function uniq(days){ // oxirgi N kunda koʻringan alohida qurilmalar
- const now=new Date(),st=new Date(now-days*864e5);const r=Z();const seen=new Set();let ex=[],guard=0;
- while(guard++<60){const u=new URL(API+'stats/hits');u.searchParams.set('start',iso(st));u.searchParams.set('end',iso(now));u.searchParams.set('limit',100);
-  ex.forEach(id=>u.searchParams.append('exclude_paths',id));
-  const res=await fetch(u,{headers:{'Authorization':'Bearer '+G('gc-token'),'Content-Type':'application/json'}});
-  if(res.status===401||res.status===403)throw new Error('kalit');if(!res.ok)throw new Error('HTTP '+res.status);
-  const j=await res.json();const H=j.hits||[];
-  for(const h of H){ex.push(h.path_id);const p=norm(h.path);if(p.indexOf('u/')||!(h.count>0))continue;const [,o,id]=p.split('/');if(!id||seen.has(id))continue;seen.add(id);if(o in r)r[o]++}
-  if(!j.more||!H.length)break}
+function uniq(H,days){const r=Z(),seen=new Set();const t=new Date();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate()-days+1),ak=dkey(a);
+ for(const h of H){const p=norm(h.path);if(p.indexOf('u/'))continue;const [,o,id]=p.split('/');if(!id||seen.has(id)||!(o in r))continue;
+  if((h.stats||[]).some(s=>s.day>=ak&&(s.daily||0)>0)){seen.add(id);r[o]++}}
  r.t=r.iphone+r.android+r.kompyuter;return r}
 function set3(p,v){$(p+'i').textContent=fmt(v.iphone);$(p+'a').textContent=fmt(v.android);$(p+'c').textContent=fmt(v.kompyuter)}
 async function load(){
@@ -190,22 +193,22 @@ async function load(){
   let start,days,monthly=false,name;
   if(P==='all'){start=new Date(2026,11,1);days=Math.round((today-start)/864e5)+1;monthly=days>45;name='boshidan beri'}
   else{days=+P;start=new Date(today);start.setDate(start.getDate()-days+1);name=P==='1'?'bugun':'oxirgi '+P+' kunda'}
-  const [ALL,R,A15,A30]=await Promise.all([hits(BEGIN,now),hits(start,now),uniq(15),uniq(30)]);
+  const ALL=await fetchAll();const ak=dkey(start),bk=dkey(today);const R=ALL;const A15=uniq(ALL,15),A30=uniq(ALL,30);
   $('act').textContent=fmt(A15.t);set3('a',A15);
   const T=sum(ALL,'ornatildi/');$('tot').textContent=fmt(T.t);set3('t',T);
   const gone=Math.max(0,T.t-A15.t);
   $('actL').innerHTML=`<div><span>Oxirgi 30 kunda foydalanganlar</span><b>${fmt(A30.t)}</b></div><div><span>Oʻrnatgan, lekin 15 kundan beri koʻrinmaganlar</span><b>${fmt(gone)}</b></div>`;
   [['bi',T.iphone],['ba',T.android],['bc',T.kompyuter]].forEach(([id,v])=>$(id).style.width=(T.t?v/T.t*100:0)+'%');
   $('tk').textContent=T.t?`iPhone ${Math.round(T.iphone/T.t*100)}% · Android ${Math.round(T.android/T.t*100)}%`+(T.kompyuter?` · Kompyuter ${Math.round(T.kompyuter/T.t*100)}%`:''):'Hali hech kim oʻrnatmagan.';
-  const N=sum(R,'ornatildi/');$('nwL').textContent='Yangi oʻrnatishlar — '+name;$('nw').textContent=fmt(N.t);set3('n',N);
-  const F=sum(R,'faol/');
+  const N=sum(R,'ornatildi/',ak,bk);$('nwL').textContent='Yangi oʻrnatishlar — '+name;$('nw').textContent=fmt(N.t);set3('n',N);
+  const F=sum(R,'faol/',ak,bk);
   $('fL').textContent='Ilovani ochganlar — '+name;
   if(P==='1'){$('fb').textContent=fmt(F.t);$('fN').textContent='Bugun ilovani kamida bir marta ochgan telefonlar soni. Grafik — soatlar boʻyicha.'}
   else{const avg=Math.round(F.t/days*10)/10;$('fb').innerHTML=fmt(F.t)+`<small>kuniga oʻrtacha ${String(avg).replace('.',',')}</small>`;$('fN').textContent='Har kuni ilovani ochgan telefonlar yigʻindisi: bitta telefon har kuni alohida sanaladi.'}
   set3('f',F);
   if(P==='1'){const d=dkey(today);chart($('chN'),hourly(R,'ornatildi/',d));chart($('chF'),hourly(R,'faol/',d))}
   else{chart($('chN'),buckets(daily(R,'ornatildi/'),start,days,monthly));chart($('chF'),buckets(daily(R,'faol/'),start,days,monthly))}
-  const O=sum(R,'ornatish-sahifasi/'),B=sum(R,'brauzerda/');
+  const O=sum(R,'ornatish-sahifasi/',ak,bk),B=sum(R,'brauzerda/',ak,bk);
   $('oL').textContent='Boshqa koʻrsatkichlar — '+name;
   $('oth').innerHTML=`<div><span>Oʻrnatish havolasini ochganlar</span><b>${fmt(O.t)} <span class="mut">(📱${O.iphone} 🤖${O.android} 💻${O.kompyuter})</span></b></div>
    <div><span>Havolani ochib, oʻrnatganlar ulushi</span><b>${O.t?Math.min(100,Math.round(N.t/O.t*100))+'%':'–'}</b></div>
@@ -214,6 +217,7 @@ async function load(){
   $('dash').classList.remove('hide');$('login').classList.add('hide');$('ref').classList.remove('hide');instTip();
  }catch(e){
   if(e.message==='kalit'){S('gc-token',null);show('Kalit notoʻgʻri yoki ruxsati yetarli emas.')}
+  else if(e.message==='kut')$('upd').textContent='Juda tez-tez soʻraldi — 1 daqiqadan keyin oʻzi yangilanadi.';
   else $('upd').textContent='Maʼlumot olib boʻlmadi ('+e.message+'). Internetni tekshiring.';
  }finally{busy=false;$('ref').classList.remove('spin')}}
 function show(err){$('login').classList.remove('hide');$('dash').classList.add('hide');$('ref').classList.add('hide');$('upd').textContent='';$('lerr').textContent=err||''}
@@ -224,11 +228,11 @@ function instTip(){const sa=navigator.standalone||matchMedia('(display-mode: sta
 document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.p===P);b.onclick=()=>{P=b.dataset.p;S('ff-st-p',P);document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));load()}});
 $('save').onclick=()=>{const t=$('tok').value.trim();if(!t)return;S('gc-token',t);load()};
 $('tok').onkeydown=e=>{if(e.key==='Enter')$('save').click()};
-$('ref').onclick=load;
+$('ref').onclick=()=>{CACHE_T=0;load()};
 $('out').onclick=e=>{e.preventDefault();S('gc-token',null);show()};
 if(G('gc-token'))load();else show();
-setInterval(()=>{if(G('gc-token')&&!document.hidden)load()},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G('gc-token'))load()});
+setInterval(()=>{if(G('gc-token')&&!document.hidden)load()},180000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G('gc-token')&&Date.now()-CACHE_T>120000)load()});
 </script>
 </body>
 </html>
