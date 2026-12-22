@@ -101,7 +101,7 @@ h2{font:700 20px/1.3 "Noto Serif",serif;margin:24px 0 10px}
  <div class="rows card" id="homeSuras"></div>
  <div class="secHead"><h2>Juzlar</h2><a href="#juzlar">Barchasi</a></div>
  <div class="rows card" id="homeJuz"></div>
- <p class="note"><span class="noT src" data-t="Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)">Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)</span><br><span id="ver"></span></p>
+ <p class="note"><span class="noT src" data-t="Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)">Манба: Файзул Фурқон. (Ўзбекистон Республикаси Дин ишлари бўйича қўмитанинг 2026 йил 17 апрел санасидаги 03-07/3324-рақамли хулосаси асосида нашрга тайёрланган)</span></p>
 </div></main>
 
 <!-- SURALAR / JUZLAR -->
@@ -206,7 +206,6 @@ mark{background:light-dark(#f6e3b0,#6b5216);color:inherit;border-radius:3px}
  </div>
  <div class="prev card"><div class="va" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><p class="vx noT" id="prevTxt"></p></div>
  <a class="last card" href="#muqaddima" style="margin-top:14px"><div><b>Kitob haqida</b><span>Muqaddima</span></div><span aria-hidden="true" style="font-size:22px">→</span></a>
- <p class="note">Ilova avtomatik yangilanadi. <span id="ver2"></span></p>
 </div></main>
 
 <!-- TEZ O'TISH OYNASI -->
@@ -337,12 +336,9 @@ async function nativeUpdate(){
   await IDB.putAll(out);try{localStorage.setItem('ff-dv',rem.v)}catch(_){}
   cache={};allLoaded=false;
   const d=await getJSON('data/meta.json');SUR=d.suras;JUZ=d.juz;curS=null;route();
-  setTimeout(()=>toast('Matn yangilandi ✓'),300);showVer();
+  
  }catch(e){}
 }
-async function showVer(){let v=null;try{v=localStorage.getItem('ff-dv')}catch(_){}
- if(!v){try{v=(await (await fetch('version.json')).json()).v}catch(_){}}
- if(v){$('ver').textContent='Versiya: '+v;$('ver2').textContent='Versiya: '+v}}
 async function load(n){if(cache[n])return cache[n];return cache[n]=await getJSON('data/'+n+'.json')}
 
 const suraRow=s=>`<a class="row" href="#s${s.n}"><span class="n">${s.n}</span><span class="t"><b>${nm(s.n)}</b><small>${place(s.place)}, ${s.count} oyat</small></span><span class="a">${esc(s.ar)}</span></a>`;
@@ -498,15 +494,12 @@ if(!NATIVE){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.p
 if(!NATIVE&&'serviceWorker' in navigator){
  const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{});
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.ver){$('ver').textContent='Versiya: '+e.data.ver;$('ver2').textContent='Versiya: '+e.data.ver}});
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){try{sessionStorage.setItem('ff-upd','1')}catch(_){}location.reload()}});
- navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('ver'));
- try{if(sessionStorage.getItem('ff-upd')){sessionStorage.removeItem('ff-upd');setTimeout(()=>toast('Ilova yangilandi ✓'),600)}}catch(_){}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){location.reload()}});
 }
 
 applySet();
 getJSON('data/meta.json').then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route);
- if(NATIVE){try{const P=window.Capacitor.Plugins;P.SystemBars&&P.SystemBars.setStyle({style:'DARK'})}catch(_){}showVer();nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
+ if(NATIVE){try{const P=window.Capacitor.Plugins;P.SystemBars&&P.SystemBars.setStyle({style:'DARK'})}catch(_){}nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
 }
 </script>
 </body>
