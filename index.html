@@ -501,6 +501,26 @@ applySet();
 getJSON('data/meta.json').then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addEventListener('hashchange',route);
  if(NATIVE){try{const P=window.Capacitor.Plugins;P.SystemBars&&P.SystemBars.setStyle({style:'DARK'})}catch(_){}nativeUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nativeUpdate()})}});
 }
+
+// ---- Anonim hisoblagich (GoatCounter): faqat qurilma turi, shaxsiy maʼlumot yoʻq ----
+(function(){
+ const GC='https://fayzulfurqon.goatcounter.com/count';
+ const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+ const ua=navigator.userAgent;
+ const OSN=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iphone':/Android/i.test(ua)?'android':'kompyuter';
+ const SA=NATIVE||navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const KIND=NATIVE?'dokon':(SA?'ilova':'brauzer');
+ const day=()=>new Date().toISOString().slice(0,10);
+ const G=k=>{try{return localStorage.getItem(k)}catch(_){return null}}, S=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+ function hit(path,title,done){if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return;
+  const i=new Image();i.onload=()=>done&&done();i.onerror=()=>{};
+  i.src=GC+'?p='+encodeURIComponent(path)+'&t='+encodeURIComponent(title)+'&e=true&rnd='+Math.random().toString(36).slice(2)}
+ function run(){if(!navigator.onLine)return;
+  if(KIND!=='brauzer'&&!G('ff-c-inst'))hit('ornatildi/'+OSN,'Oʻrnatildi: '+OSN+' ('+KIND+')',()=>S('ff-c-inst','1'));
+  const d=day();if(G('ff-c-day')!==d)hit((KIND==='brauzer'?'brauzerda/':'faol/')+OSN,(KIND==='brauzer'?'Brauzerda ochildi: ':'Faol foydalanuvchi: ')+OSN,()=>S('ff-c-day',d));}
+ addEventListener('load',()=>setTimeout(run,3000));addEventListener('online',run);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+})();
 </script>
 </body>
 </html>

@@ -159,6 +159,8 @@ $('inst').onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoic
  if(r.outcome==='accepted'){$('inst').classList.add('hide');$('done').classList.remove('hide')}else{$('andman').classList.remove('hide')}};
 addEventListener('appinstalled',()=>{$('inst').classList.add('hide');$('andman').classList.add('hide');$('done').classList.remove('hide')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).catch(()=>{});
+
+try{if(location.hostname!=='localhost'&&!sessionStorage.getItem('ff-c-o')){const os=ios?'iphone':andr?'android':'kompyuter';const i=new Image();i.onload=()=>{try{sessionStorage.setItem('ff-c-o','1')}catch(_){}};i.src='https://fayzulfurqon.goatcounter.com/count?p='+encodeURIComponent('ornatish-sahifasi/'+os)+'&t='+encodeURIComponent('Oʻrnatish sahifasi: '+os)+'&e=true&rnd='+Math.random().toString(36).slice(2)}}catch(_){}
 </script>
 </body>
 </html>
