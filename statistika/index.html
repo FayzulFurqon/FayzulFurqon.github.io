@@ -73,6 +73,19 @@ a{color:var(--gold)}
  </div>
 
  <div id="dash" class="hide">
+
+  <div class="card" style="background:linear-gradient(160deg,#22406e,#16233b)">
+   <div class="lbl">🟢 Hozir foydalanayotganlar</div>
+   <div class="big" id="act">–</div>
+   <div class="row">
+    <div class="half"><span>📱 iPhone</span><b class="ios" id="ai">–</b></div>
+    <div class="half"><span>🤖 Android</span><b class="and" id="aa">–</b></div>
+    <div class="half"><span>💻 Kompyuter</span><b class="pc" id="ac">–</b></div>
+   </div>
+   <p class="mut" style="margin:8px 0 0">Oxirgi 7 kun ichida internetga ulangan holda ilovani ochgan telefonlar. 7 kundan beri koʻrinmaganlar sanoqdan chiqariladi.</p>
+   <div class="list" id="actL" style="margin-top:8px"></div>
+  </div>
+
   <div class="tabs" id="tabs">
    <button data-p="1">Bugun</button><button data-p="7">7 kun</button><button data-p="30">30 kun</button><button data-p="all">Hammasi</button>
   </div>
@@ -159,6 +172,16 @@ function buckets(map,start,days,monthly){
   const e=new Date();for(let d=new Date(start.getFullYear(),start.getMonth(),1);d<=e;d=new Date(d.getFullYear(),d.getMonth()+1,1))out.push({label:OY[d.getMonth()]+'<br>'+d.getFullYear(),v:mm[dkey(d).slice(0,7)]||Z()});return out}
  for(let i=0;i<days;i++){const d=new Date(start);d.setDate(d.getDate()+i);out.push({label:days<=7?KUN[d.getDay()]+'<br>'+d.getDate():d.getDate()+'<br>'+OY[d.getMonth()],v:map[dkey(d)]||Z()})}
  return out}
+async function uniq(days){ // oxirgi N kunda koʻringan alohida qurilmalar
+ const now=new Date(),st=new Date(now-days*864e5);const r=Z();const seen=new Set();let ex=[],guard=0;
+ while(guard++<60){const u=new URL(API+'stats/hits');u.searchParams.set('start',iso(st));u.searchParams.set('end',iso(now));u.searchParams.set('limit',100);
+  ex.forEach(id=>u.searchParams.append('exclude_paths',id));
+  const res=await fetch(u,{headers:{'Authorization':'Bearer '+G('gc-token'),'Content-Type':'application/json'}});
+  if(res.status===401||res.status===403)throw new Error('kalit');if(!res.ok)throw new Error('HTTP '+res.status);
+  const j=await res.json();const H=j.hits||[];
+  for(const h of H){ex.push(h.path_id);const p=norm(h.path);if(p.indexOf('u/')||!(h.count>0))continue;const [,o,id]=p.split('/');if(!id||seen.has(id))continue;seen.add(id);if(o in r)r[o]++}
+  if(!j.more||!H.length)break}
+ r.t=r.iphone+r.android+r.kompyuter;return r}
 function set3(p,v){$(p+'i').textContent=fmt(v.iphone);$(p+'a').textContent=fmt(v.android);$(p+'c').textContent=fmt(v.kompyuter)}
 async function load(){
  if(busy)return;busy=true;$('ref').classList.add('spin');
@@ -167,8 +190,11 @@ async function load(){
   let start,days,monthly=false,name;
   if(P==='all'){start=new Date(2026,11,1);days=Math.round((today-start)/864e5)+1;monthly=days>45;name='boshidan beri'}
   else{days=+P;start=new Date(today);start.setDate(start.getDate()-days+1);name=P==='1'?'bugun':'oxirgi '+P+' kunda'}
-  const [ALL,R]=await Promise.all([hits(BEGIN,now),hits(start,now)]);
+  const [ALL,R,A7,A30]=await Promise.all([hits(BEGIN,now),hits(start,now),uniq(7),uniq(30)]);
+  $('act').textContent=fmt(A7.t);set3('a',A7);
   const T=sum(ALL,'ornatildi/');$('tot').textContent=fmt(T.t);set3('t',T);
+  const gone=Math.max(0,T.t-A7.t);
+  $('actL').innerHTML=`<div><span>Oxirgi 30 kunda foydalanganlar</span><b>${fmt(A30.t)}</b></div><div><span>Oʻrnatgan, lekin 7 kundan beri koʻrinmaganlar</span><b>${fmt(gone)}</b></div>`;
   [['bi',T.iphone],['ba',T.android],['bc',T.kompyuter]].forEach(([id,v])=>$(id).style.width=(T.t?v/T.t*100:0)+'%');
   $('tk').textContent=T.t?`iPhone ${Math.round(T.iphone/T.t*100)}% · Android ${Math.round(T.android/T.t*100)}%`+(T.kompyuter?` · Kompyuter ${Math.round(T.kompyuter/T.t*100)}%`:''):'Hali hech kim oʻrnatmagan.';
   const N=sum(R,'ornatildi/');$('nwL').textContent='Yangi oʻrnatishlar — '+name;$('nw').textContent=fmt(N.t);set3('n',N);

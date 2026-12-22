@@ -516,13 +516,16 @@ getJSON('data/meta.json').then(d=>{SUR=d.suras;JUZ=d.juz;applySet();route();addE
  let DID=G('ff-c-id');if(!DID){DID=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));S('ff-c-id',DID)}
  function pixel(path,title,done){const i=new Image();i.onload=()=>done&&done();i.onerror=()=>{};
   i.src=GC+'?p='+encodeURIComponent(path)+'&t='+encodeURIComponent(title)+'&e=true&rnd='+Math.random().toString(36).slice(2)}
+ const FLY={};
  function hit(path,title,done){if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return;
+  if(FLY[path])return;FLY[path]=1;const fin=()=>{FLY[path]=0;done&&done()};const pix=()=>{FLY[path]=0;pixel(path,title,done)};
   fetch(GC.replace('/count','/api/v0/count'),{method:'POST',headers:{'Authorization':'Bearer '+TOK,'Content-Type':'application/json'},
    body:JSON.stringify({filter:[],hits:[{path:path,title:title,event:true,session:DID,user_agent:navigator.userAgent}]})})
-  .then(r=>{if(r.ok){done&&done()}else pixel(path,title,done)}).catch(()=>pixel(path,title,done))}
+  .then(r=>{if(r.ok)fin();else pix()}).catch(pix)}
  function run(){if(!navigator.onLine)return;
   if(KIND!=='brauzer'&&!G('ff-c-inst'))hit('ornatildi/'+OSN,'Oʻrnatildi: '+OSN+' ('+KIND+')',()=>S('ff-c-inst','1'));
-  const d=day();if(G('ff-c-day')!==d)hit((KIND==='brauzer'?'brauzerda/':'faol/')+OSN,(KIND==='brauzer'?'Brauzerda ochildi: ':'Faol foydalanuvchi: ')+OSN,()=>S('ff-c-day',d));}
+  const d=day();if(G('ff-c-day')!==d)hit((KIND==='brauzer'?'brauzerda/':'faol/')+OSN,(KIND==='brauzer'?'Brauzerda ochildi: ':'Faol foydalanuvchi: ')+OSN,()=>S('ff-c-day',d));
+  if(KIND!=='brauzer'&&G('ff-c-u')!==d)hit('u/'+OSN+'/'+String(DID).replace(/[^a-z0-9]/gi,'').slice(0,16).toLowerCase(),'Qurilma ('+OSN+')',()=>S('ff-c-u',d));}
  addEventListener('load',()=>setTimeout(run,3000));addEventListener('online',run);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
 })();
